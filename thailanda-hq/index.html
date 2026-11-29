@@ -120,6 +120,21 @@ footer.author{margin:26px 0 10px;text-align:center;font-size:12px;color:var(--mu
 footer.author a{color:var(--muted)}
 .toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
+
+/* vreme + schimb valutar */
+.wx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.wxc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wxc .now{display:flex;align-items:center;gap:8px;margin:2px 0}
+.wxc .now b{font-size:26px;color:var(--navy)}
+.wxc .ico{font-size:28px;line-height:1}
+.wxc .days{display:flex;justify-content:space-between;gap:4px;margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
+.wxc .days div b{display:block;color:var(--ink);font-size:13px}
+.fx{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
+.fx label{min-width:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.fx label span{min-width:52px;font-weight:800;color:var(--navy)}
+.fx input{flex:1;width:100%;border:0;font:inherit;font-size:20px;font-weight:700;color:var(--ink);background:transparent;min-width:0;outline:none}
+.fxq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fxq button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--navy)}
 </style>
 </head>
 <body>
@@ -148,6 +163,23 @@ footer.author a{color:var(--muted)}
       <div class="clock"><div class="sub">🇹🇭 Thailanda</div><b id="clkTH"></b></div>
     </div>
     <div class="visa" id="visaBox"></div>
+  </div>
+
+  <div class="card" id="wxCard">
+    <div class="tag">Vremea acum</div>
+    <div class="wx" id="wx"><div class="sub">Se încarcă…</div></div>
+    <div class="sub" id="wxUpd" style="margin-top:6px"></div>
+  </div>
+
+  <div class="card" id="fxCard">
+    <div class="tag">Schimb valutar</div>
+    <div class="fx">
+      <label><span>🇹🇭 THB</span><input id="fxTHB" inputmode="decimal" autocomplete="off"></label>
+      <label><span>🇪🇺 EUR</span><input id="fxEUR" inputmode="decimal" autocomplete="off"></label>
+      <label><span>🇷🇴 RON</span><input id="fxRON" inputmode="decimal" autocomplete="off"></label>
+    </div>
+    <div class="fxq" id="fxQuick"></div>
+    <div class="sub" id="fxUpd" style="margin-top:6px"></div>
   </div>
 
   <div class="card">
@@ -195,6 +227,7 @@ footer.author a{color:var(--muted)}
   <p class="lead">Ghidurile Cristinei pentru Bangkok și Phuket, cu harta și locurile, plus ghidul de pregătire. Se deschid aici în aplicație.</p>
   <div class="card guide" data-src="ghid/bangkok.html" id="g-bkk"><div class="ic" style="background:#fde8e1">🏙️</div><div><h3>Bangkok pentru noi</h3><div class="sub">Zone, hartă, transport, costuri, săptămâna tipică · de Cristina</div><span class="pill" style="margin-top:6px">21 ian. – 18 feb.</span></div></div>
   <div class="card guide" data-src="ghid/phuket.html" id="g-hkt"><div class="ic" style="background:#e3f4f4">🏝️</div><div><h3>Phuket pentru noi</h3><div class="sub">Plaje, Bang Tao, transport fără scuter, costuri · de Cristina</div><span class="pill" style="margin-top:6px">18 feb. – 18 mar.</span></div></div>
+  <div class="card guide" data-src="ghid/enciclopedie.html" id="g-enc"><div class="ic" style="background:#efe6f7">📚</div><div><h3>Enciclopedia Thailandei</h3><div class="sub">Istorie, cultură, regi, temple, hărți, imagini și clipuri · RO / EN / TH</div></div></div>
   <div class="card guide" data-src="ghid/pregatire.html" id="g-prep"><div class="ic" style="background:var(--soft)">🧳</div><div><h3>Ghidul de pregătire</h3><div class="sub">Viză, TDAC, bani, siguranță, contacte, buget</div></div></div>
   <div class="card">
     <div class="tag">Urgențe</div>
@@ -457,6 +490,70 @@ function closeViewer(){ $("#viewer").classList.remove("on"); $("#vframe").src = 
 $("#vclose").onclick = () => history.back();
 window.addEventListener("popstate", () => { if ($("#viewer").classList.contains("on")) closeViewer(); });
 function renderGuides(){ const now = Date.now(); $("#g-bkk").classList.toggle("now", now < TRIP.phuket && now >= TRIP.depart - 7*864e5); $("#g-hkt").classList.toggle("now", now >= TRIP.phuket && now < TRIP.end); }
+
+
+/* ---- Vremea (Open-Meteo, fără cheie) ---- */
+const WX_PLACES = [
+  {id:"bkk", name:"🏙️ Bangkok", lat:13.7135, lon:100.6006},   // Phra Khanong
+  {id:"hkt", name:"🏝️ Phuket", lat:7.9985, lon:98.2965},      // Bang Tao
+];
+const WMO = c => c===0?["☀️","senin"]:c<=2?["🌤️","parțial noros"]:c===3?["☁️","înnorat"]:c<=48?["🌫️","ceață"]:c<=57?["🌦️","burniță"]:c<=67?["🌧️","ploaie"]:c<=77?["🌨️","ninsoare"]:c<=82?["🌦️","averse"]:["⛈️","furtună"];
+const ZI = ["dum","lun","mar","mie","joi","vin","sâm"];
+function drawWx(d){
+  if (!d) return;
+  $("#wx").innerHTML = WX_PLACES.map(p => { const w = d[p.id]; if (!w) return "";
+    const [ic, tx] = WMO(w.current.weather_code);
+    const days = w.daily.time.slice(1,4).map((t,i) => { const [di] = WMO(w.daily.weather_code[i+1]);
+      return `<div>${ZI[new Date(t+"T12:00").getDay()]}<b>${di}</b>${Math.round(w.daily.temperature_2m_max[i+1])}°</div>`; }).join("");
+    return `<div class="wxc"><div class="sub">${p.name}</div><div class="now"><span class="ico">${ic}</span><b>${Math.round(w.current.temperature_2m)}°</b></div>
+      <div class="sub">${tx} · ${Math.round(w.daily.temperature_2m_min[0])}°–${Math.round(w.daily.temperature_2m_max[0])}° · ☔ ${w.daily.precipitation_probability_max[0] ?? 0}%</div>
+      <div class="sub">simțită ${Math.round(w.current.apparent_temperature)}° · umiditate ${w.current.relative_humidity_2m}%</div>
+      <div class="days">${days}</div></div>`; }).join("");
+  $("#wxUpd").textContent = "Actualizat " + new Date(d.at).toLocaleString("ro-RO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) + " (ora RO) · Open-Meteo";
+}
+async function loadWx(){
+  const c = LS.get("thq-wx", null); drawWx(c);
+  if (c && Date.now() - c.at < 30*60e3) return;
+  try {
+    const out = {at: Date.now()};
+    await Promise.all(WX_PLACES.map(async p => {
+      const u = `https://api.open-meteo.com/v1/forecast?latitude=${p.lat}&longitude=${p.lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FBangkok&forecast_days=4`;
+      const r = await fetch(u); if (!r.ok) throw 0; out[p.id] = await r.json(); }));
+    LS.set("thq-wx", out); drawWx(out);
+  } catch(e) { if (!c) $("#wx").innerHTML = `<div class="sub">Vremea nu se poate încărca acum (fără internet?).</div>`; }
+}
+
+/* ---- Schimb valutar EUR / RON / THB ---- */
+let FX = LS.get("thq-fx", {at:0, src:"estimare", r:{EUR:1, RON:5.09, THB:37.5}});
+const fxFmt = (v, k) => !isFinite(v) ? "" : (k === "THB" ? Math.round(v).toLocaleString("ro-RO") : v.toLocaleString("ro-RO",{maximumFractionDigits:2, minimumFractionDigits: v < 100 ? 2 : 0}));
+const fxNum = s => { s = String(s).replace(/\s/g,"");
+  if (s.includes(",")) s = s.replace(/\./g,"").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,"");
+  return parseFloat(s); };
+function fxFrom(k, v){ ["THB","EUR","RON"].forEach(o => { if (o !== k) $("#fx"+o).value = fxFmt(v / FX.r[k] * FX.r[o], o); }); LS.set("thq-fxlast", {k, v}); }
+function drawFx(){
+  const t = FX.r.THB, ron = FX.r.RON;
+  $("#fxUpd").innerHTML = `1 € = <b>${t.toFixed(2)}</b> ฿ · 1 € = <b>${ron.toFixed(4)}</b> lei · 100 ฿ = <b>${(100/t*ron).toFixed(2)}</b> lei<br>`
+    + (FX.at ? `Curs ${FX.src}, din ${new Date(FX.at).toLocaleDateString("ro-RO",{day:"numeric",month:"short"})}. Wise și Revolut dau un curs apropiat.` : "Curs aproximativ, fără internet.");
+  const last = LS.get("thq-fxlast", {k:"THB", v:1000}); $("#fx"+last.k).value = fxFmt(last.v, last.k); fxFrom(last.k, last.v);
+  $("#fxQuick").innerHTML = [100,500,1000,1900,5000].map(v => `<button data-v="${v}">${v.toLocaleString("ro-RO")} ฿</button>`).join("");
+  $("#fxQuick").querySelectorAll("button").forEach(b => b.onclick = () => { const v = +b.dataset.v; $("#fxTHB").value = fxFmt(v,"THB"); fxFrom("THB", v); });
+}
+["THB","EUR","RON"].forEach(k => $("#fx"+k).addEventListener("input", e => { const v = fxNum(e.target.value); if (isFinite(v)) fxFrom(k, v); }));
+async function loadFx(){
+  drawFx();
+  if (Date.now() - FX.at < 6*3600e3) return;
+  const tryGet = async (u, pick) => { const r = await fetch(u); if (!r.ok) throw 0; return pick(await r.json()); };
+  try {
+    let r, src;
+    try { r = await tryGet("https://api.frankfurter.app/latest?from=EUR&to=RON,THB", j => j.rates); src = "BCE"; }
+    catch(e) { r = await tryGet("https://open.er-api.com/v6/latest/EUR", j => ({RON:j.rates.RON, THB:j.rates.THB})); src = "piață"; }
+    if (r && r.RON && r.THB) { FX = {at: Date.now(), src, r:{EUR:1, RON:r.RON, THB:r.THB}}; LS.set("thq-fx", FX); drawFx(); }
+  } catch(e) {}
+}
+loadWx(); loadFx();
+setInterval(() => { if (!document.hidden) loadWx(); }, 30*60e3);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadWx(); loadFx(); } });
 
 let resDirty = false;
 function editingNote(){ const a = document.activeElement; return a && a.matches && a.matches("textarea.note"); }
