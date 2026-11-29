@@ -186,7 +186,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
         <ul>
           <li><b>E zona cea mai scumpă de pe insulă</b>, alături de Surin și Laguna. Restaurantele occidentale și beach clubs costă aproape ca în Europa.</li>
           <li><b>Fără scuter ne bazăm pe Grab și Bolt</b>, iar pe insulă transportul e scump în comparație cu Bangkok. O cursă până în Phuket Town costă cât 10–15 mese la tarabă.</li>
-          <li><b>Casa e la ~20 min pe jos de plajă.</b> E plăcut dimineața și seara, mai greu la prânz, pe căldură.</li>
+          <li><b>Casa e la ~25 min pe jos de plajă (~2 km), sau 5 minute cu Grab.</b> E plăcut dimineața și seara, mai greu la prânz, pe căldură.</li>
           <li><b>Comunitatea e mai mică decât în Bangkok.</b> Oamenii vin aici mai ales pentru stilul de viață, nu pentru networking. Evenimente sunt, dar mai rare.</li>
         </ul>
       </div>
@@ -197,7 +197,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 
 <section id="harta">
   <h2>🗺️ Harta: ce facem în Phuket</h2>
-  <p class="lead">Cercul mare portocaliu e casa (poziție aproximativă, în Cherngtalay). Filtrează după tip și apasă pe un punct sau pe un card. Fiecare card spune cum ajungem de la casă și are link spre traseul din Google Maps.</p>
+  <p class="lead">Cercul mare portocaliu e casa: Marbella House, 2/11 Moo 5, Soi Bang Thao 1, Choeng Thale. Filtrează după tip și apasă pe un punct sau pe un card. Fiecare card spune cum ajungem de la casă și are link spre traseul din Google Maps.</p>
   <div class="filters" id="filters"></div>
   <div id="map"><div class="mapfail" id="mapfail">Harta nu s-a putut încărca aici. Lista de mai jos are toate locurile, cu linkuri spre Google Maps.</div></div>
   <div class="places" id="places"></div>
@@ -277,7 +277,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
   <div class="grid g3">
     <div class="card"><div class="tag">Luni – joi</div><h3>Lucru + apus</h3><p style="margin:0">Dimineața lucrăm la coworking sau într-o cafenea din Cherngtalay. După 17:00 mergem pe plaja Bang Tao, la apus.</p></div>
     <div class="card"><div class="tag">Miercuri sau joi</div><h3>Comunitate</h3><p style="margin:0">Un eveniment de nomazi sau o seară de networking (coworkingurile din Bang Tao țin întâlniri lunare). Căutăm pe Meetup și în grupurile de Facebook „Phuket Digital Nomads”.</p></div>
-    <div class="card"><div class="tag">Vineri</div><h3>Piața de seară</h3><p style="margin:0">Fun Friday Avenue sau piața de vineri de la Porto de Phuket. Mâncare, muzică, plimbare pe jos de acasă.</p></div>
+    <div class="card"><div class="tag">Vineri</div><h3>Piața de seară</h3><p style="margin:0">Fun Friday Avenue sau piața de vineri de la Porto de Phuket. Mâncare și muzică, la ~25 min pe jos sau 5 min cu Grab.</p></div>
     <div class="card"><div class="tag">Sâmbătă</div><h3>Excursie</h3><p style="margin:0">Phang Nga Bay, Koh Yao Noi, o zi în sud (Kata, Nai Harn, Promthep la apus) sau parcul Khao Phra Thaeo.</p></div>
     <div class="card"><div class="tag">Duminică</div><h3>Old Town</h3><p style="margin:0">Phuket Old Town: case colorate sino-portugheze, cafenele, iar seara piața de duminică de pe Thalang Road.</p></div>
     <div class="card"><div class="tag">Oricând</div><h3>Corp și minte</h3><p style="margin:0">Masaj thailandez, yoga, o clasă de Muay Thai pentru începători sau înot dimineața, când marea e calmă.</p></div>
@@ -303,7 +303,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 
 </main>
 
-<footer><div class="wrap">Ghid făcut de Cristina pe 25 noiembrie 2026 (actualizat cu zborul real de întoarcere). Prețurile, programele și datele festivalurilor se schimbă, așa că le verificăm înainte. Poziția casei și coordonatele de pe hartă sunt aproximative. Folosim linkurile Google Maps pentru trasee exacte.</div></footer>
+<footer><div class="wrap">Ghid făcut de Cristina pe 25 noiembrie 2026 (actualizat cu zborul real de întoarcere). Prețurile, programele și datele festivalurilor se schimbă, așa că le verificăm înainte. Poziția casei e cea exactă din Google Maps; restul coordonatelor sunt aproximative. Folosim linkurile Google Maps pentru trasee exacte.</div></footer>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -327,7 +327,7 @@ order.forEach((k,i)=>{const s=Z[k],up=i%2===0,lab=k==="bangtao"?"Bang Tao":s.n.s
  sg.insertAdjacentHTML("beforeend",`<g class="st" data-k="${k}"><circle cx="${s.x}" cy="90" r="22" fill="transparent"/><circle class="dot" cx="${s.x}" cy="90" r="${k==='bangtao'?13:10}" fill="#fff" stroke="${s.c}" stroke-width="3"/><text x="${s.x}" y="${up?60:128}" text-anchor="middle" font-size="${k==='bangtao'?16:14}" font-weight="${k==='bangtao'?800:600}" fill="#1f2328">${lab}</text>${k==='bangtao'?`<text x="${s.x}" y="${up?38:146}" text-anchor="middle" font-size="13" font-weight="800" fill="#e4572e">🏠 noi</text>`:''}</g>`)});
 function showZ(k){const s=Z[k];
  zTag.textContent=s.z;zName.textContent=s.n;zDesc.textContent=s.d;zFor.textContent=s.f;zTime.textContent=s.t;zHow.textContent=s.h;
- zExtra.innerHTML=k==="bangtao"?`<ul style="margin:0;padding-left:18px"><li>🏖️ <b>Plaja:</b> ~20 min pe jos de casă. Mergem dimineața sau spre apus.</li><li>🛒 <b>Cumpărături:</b> Villa Market (produse europene), Boat Avenue, Porto de Phuket, piața de seară.</li><li>💻 <b>Lucru:</b> coworkingurile și cafenelele din Cherngtalay, la câteva minute.</li><li>➡️ <a href="#verdict">Analiza completă: e zona bună pentru noi?</a></li></ul>`:"";
+ zExtra.innerHTML=k==="bangtao"?`<ul style="margin:0;padding-left:18px"><li>🏖️ <b>Plaja:</b> ~25 min pe jos de casă (sau 5 min cu Grab). Mergem dimineața sau spre apus.</li><li>🛒 <b>Cumpărături:</b> Villa Market (produse europene), Boat Avenue, Porto de Phuket, piața de seară.</li><li>💻 <b>Lucru:</b> coworkingurile și cafenelele din Cherngtalay, la câteva minute.</li><li>➡️ <a href="#verdict">Analiza completă: e zona bună pentru noi?</a></li></ul>`:"";
  zQ.textContent=s.q+"/5";zS.textContent=s.s+"/5";bQ.style.width=s.q*20+"%";bS.style.width=s.s*20+"%";
  document.querySelectorAll(".st").forEach(e=>{const kk=e.dataset.k;e.querySelector(".dot").setAttribute("fill",kk===k?Z[kk].c:"#fff")});
  document.querySelectorAll(".zbtn").forEach(b=>b.classList.toggle("on",b.dataset.k===k));}
@@ -380,7 +380,7 @@ function renderCost(){
 rTHB.addEventListener("input",renderCost);rRON.addEventListener("input",renderCost);renderCost();
 
 /* ---------- Locuri ---------- */
-const HOME=[7.9990,98.3030];
+const HOME=[7.98432,98.30171];
 const CATS={
  cowork:{n:"Coworking & comunitate",c:"#163a5f",e:"💻"},
  plaja:{n:"Plaje & apusuri",c:"#0f8b8d",e:"🏖️"},
@@ -391,9 +391,9 @@ const CATS={
  util:{n:"Utile",c:"#5d6470",e:"📌"}
 };
 const P=[
- {c:"cowork",n:"Coworkingurile din Cherngtalay (lângă Boat Avenue)",ll:[7.9985,98.3010],d:"Lângă Boat Avenue și Porto de Phuket sunt mai multe coworkinguri (Hubba Phuket, HOMA, CAMP și altele), cu abonamente lunare de ~5.000–7.000 THB de persoană. În prima săptămână încercăm 2–3 cu abonament pe zi, apoi alegem.",h:"Pe jos, câteva minute",t:"~5–10 min",p:"350–400 THB/zi",q:"Boat Avenue Phuket coworking"},
- {c:"cowork",n:"Cafenele pentru lucru (Porto de Phuket)",ll:[8.0005,98.3045],d:"Mall în aer liber, cu cafenele bune și Wi-Fi. Mulți lucrează de aici în loc de coworking.",h:"Pe jos",t:"~5–10 min",p:"cât consumi",q:"Porto de Phuket"},
- {c:"plaja",n:"Bang Tao Beach",ll:[7.9985,98.2905],d:"Plaja noastră: ~6 km de nisip, liniștită, perfectă pentru plimbări la apus.",h:"~20 min pe jos de casă",t:"~20 min",p:"gratuit",q:"Bang Tao Beach"},
+ {c:"cowork",n:"Coworkingurile din Cherngtalay (lângă Boat Avenue)",ll:[7.9985,98.3010],d:"Lângă Boat Avenue și Porto de Phuket sunt mai multe coworkinguri (Hubba Phuket, HOMA, CAMP și altele), cu abonamente lunare de ~5.000–7.000 THB de persoană. În prima săptămână încercăm 2–3 cu abonament pe zi, apoi alegem.",h:"~20 min pe jos sau Grab ~5 min",t:"~5–20 min",p:"350–400 THB/zi",q:"Boat Avenue Phuket coworking"},
+ {c:"cowork",n:"Cafenele pentru lucru (Porto de Phuket)",ll:[8.0005,98.3045],d:"Mall în aer liber, cu cafenele bune și Wi-Fi. Mulți lucrează de aici în loc de coworking.",h:"~25 min pe jos sau Grab ~5 min",t:"~5–25 min",p:"cât consumi",q:"Porto de Phuket"},
+ {c:"plaja",n:"Bang Tao Beach",ll:[7.9985,98.2905],d:"Plaja noastră: ~6 km de nisip, liniștită, perfectă pentru plimbări la apus.",h:"~25 min pe jos (~2 km) sau Grab ~5 min",t:"~5–25 min",p:"gratuit",q:"Bang Tao Beach"},
  {c:"plaja",n:"Surin Beach",ll:[7.9775,98.2780],d:"Plajă mică, cu apă limpede și beach clubs elegante.",h:"Grab ~10 min",t:"~10 min",p:"gratuit (beach clubs scumpe)",q:"Surin Beach Phuket"},
  {c:"plaja",n:"Banana Beach",ll:[8.0390,98.2785],d:"Golfuleț ascuns, cu apă turcoaz, între Bang Tao și Nai Thon. Mai puțină lume.",h:"Grab ~15 min",t:"~15 min",p:"gratuit",q:"Banana Beach Phuket"},
  {c:"plaja",n:"Mai Khao (plaja cu avioane)",ll:[8.1130,98.3020],d:"Avioanele trec la câțiva zeci de metri deasupra plajei când aterizează. Spectaculos la apus.",h:"Grab ~25 min",t:"~25 min",p:"gratuit",q:"Mai Khao Beach airplane"},
@@ -402,14 +402,14 @@ const P=[
  {c:"cultura",n:"Phuket Old Town",ll:[7.8850,98.3880],d:"Case sino-portugheze colorate, cafenele, galerii și mâncare locală. Duminica seara e piața de stradă de pe Thalang Road.",h:"Grab ~40 min",t:"~40 min",p:"gratuit",q:"Thalang Road Phuket Old Town"},
  {c:"cultura",n:"Big Buddha",ll:[7.8275,98.3125],d:"Statuie uriașă de marmură albă pe un deal, cu priveliște peste sudul insulei. Haine care acoperă umerii și genunchii.",h:"Grab ~50 min",t:"~50 min",p:"donație",q:"Big Buddha Phuket"},
  {c:"cultura",n:"Wat Chalong",ll:[7.8465,98.3365],d:"Cel mai important templu din Phuket.",h:"Grab ~45 min (merge combinat cu Big Buddha)",t:"~45 min",p:"gratuit",q:"Wat Chalong"},
- {c:"piata",n:"Boat Avenue & Villa Market",ll:[7.9975,98.3000],d:"Supermarket cu produse europene, cafenele, restaurante. Cumpărăturile de zi cu zi, aproape de casă.",h:"Pe jos",t:"~5–10 min",p:"–",q:"Villa Market Laguna Phuket"},
- {c:"piata",n:"Porto de Phuket – piața de vineri",ll:[8.0010,98.3055],d:"Centru comercial deschis, cu piață de stradă vinerea seara.",h:"Pe jos",t:"~10 min",p:"gratuit",q:"Porto de Phuket"},
- {c:"piata",n:"Bang Tao Night Market",ll:[8.0080,98.3015],d:"Piața de seară locală: mâncare ieftină, fructe, haine. Ieftin și autentic.",h:"Pe jos sau Grab scurt (verificăm zilele)",t:"~10–20 min",p:"ieftin",q:"Bang Tao Night Market"},
+ {c:"piata",n:"Boat Avenue & Villa Market",ll:[7.9975,98.3000],d:"Supermarket cu produse europene, cafenele, restaurante. Cumpărăturile de zi cu zi.",h:"~20 min pe jos sau Grab ~5 min",t:"~5–20 min",p:"–",q:"Villa Market Laguna Phuket"},
+ {c:"piata",n:"Porto de Phuket – piața de vineri",ll:[8.0010,98.3055],d:"Centru comercial deschis, cu piață de stradă vinerea seara.",h:"~25 min pe jos sau Grab ~5 min",t:"~5–25 min",p:"gratuit",q:"Porto de Phuket"},
+ {c:"piata",n:"Bang Tao Night Market",ll:[8.0080,98.3015],d:"Piața de seară locală: mâncare ieftină, fructe, haine. Ieftin și autentic.",h:"Grab ~7 min (verificăm zilele)",t:"~7 min",p:"ieftin",q:"Bang Tao Night Market"},
  {c:"piata",n:"Central Phuket Festival",ll:[7.8915,98.3680],d:"Cel mai mare mall de pe insulă, cu cinema, magazine și supermarket.",h:"Grab ~35 min",t:"~35 min",p:"–",q:"Central Phuket Festival"},
  {c:"natura",n:"Phang Nga Bay",ll:[8.2750,98.5010],d:"Golful cu stânci de calcar care ies din mare, inclusiv „James Bond Island”. Excursie de o zi cu barca sau caiacul. Majoritatea tururilor vin să te ia de acasă.",h:"Tur cu transfer inclus",t:"o zi",p:"~1.500–3.500 THB/pers. (estimare)",q:"Phang Nga Bay"},
  {c:"natura",n:"Koh Yao Noi",ll:[8.1300,98.6100],d:"Insulă liniștită, rurală, între Phuket și Krabi. Bună pentru o zi sau un weekend.",h:"Grab până la Bang Rong Pier (~25 min), apoi barca",t:"~1h30",p:"barca ~150–200 THB (estimare)",q:"Bang Rong Pier"},
  {c:"natura",n:"Khao Phra Thaeo (cascade)",ll:[8.0320,98.3400],d:"Ultima pădure tropicală mare de pe insulă, cu trasee scurte, cascade și un centru de recuperare pentru gibboni.",h:"Grab ~25 min",t:"~25 min",p:"taxă de parc (verificăm)",q:"Bang Pae Waterfall"},
- {c:"natura",n:"Laguna Phuket (alergat)",ll:[8.0000,98.2970],d:"Alei liniștite în jurul lagunelor, bune pentru alergat sau o plimbare dimineața.",h:"Pe jos sau Grab scurt",t:"~10 min",p:"gratuit",q:"Laguna Phuket"},
+ {c:"natura",n:"Laguna Phuket (alergat)",ll:[8.0000,98.2970],d:"Alei liniștite în jurul lagunelor, bune pentru alergat sau o plimbare dimineața.",h:"~25 min pe jos sau Grab ~5 min",t:"~5–25 min",p:"gratuit",q:"Laguna Phuket"},
  {c:"activ",n:"Muay Thai pe Soi Ta-iad",ll:[7.8460,98.3420],d:"Strada cu săli de Muay Thai din Chalong. Clasele pentru începători sunt deschise oricui.",h:"Grab ~45 min (sau o sală din Cherngtalay)",t:"~45 min",p:"~400–600 THB/clasă (estimare)",q:"Soi Ta-iad Chalong"},
  {c:"activ",n:"Bangla Road, Patong",ll:[7.8930,98.2975],d:"Strada cu baruri și cluburi. O seară din curiozitate, nu mai mult.",h:"Grab ~35 min",t:"~35 min",p:"–",q:"Bangla Road Patong"},
  {c:"activ",n:"Café del Mar, Kamala",ll:[7.9440,98.2770],d:"Beach club cunoscut pentru apus și muzică. Are consum minim.",h:"Grab ~20 min",t:"~20 min",p:"consum minim",q:"Cafe del Mar Phuket"},
@@ -417,7 +417,7 @@ const P=[
  {c:"util",n:"Biroul de imigrare Phuket",ll:[7.8610,98.3930],d:"Doar dacă e nevoie de ceva legat de viză. Prelungirea o facem din Bangkok.",h:"Grab ~40 min",t:"~40 min",p:"–",q:"Phuket Immigration Office"},
  {c:"util",n:"Bangkok Hospital Phuket",ll:[7.9070,98.3800],d:"Spital privat bun, cu personal care vorbește engleză.",h:"Grab ~35 min",t:"~35 min",p:"–",q:"Bangkok Hospital Phuket"}
 ];
-const gmap=q=>`https://www.google.com/maps/dir/?api=1&origin=Cherngtalay+Phuket&destination=${encodeURIComponent(q)}`;
+const gmap=q=>`https://www.google.com/maps/dir/?api=1&origin=7.98432,98.30171&destination=${encodeURIComponent(q)}`;
 const on=new Set(Object.keys(CATS));
 Object.entries(CATS).forEach(([k,v])=>{const b=document.createElement("button");b.className="fbtn";b.innerHTML=`<span class="sw" style="background:${v.c}"></span>${v.e} ${v.n}`;b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);b.classList.toggle("off",!on.has(k));refresh();};filters.appendChild(b);});
 P.forEach((p,i)=>{const c=CATS[p.c];const d=document.createElement("div");d.className="place";d.id="pl"+i;
@@ -433,7 +433,7 @@ function drawBase(map){
  const lab=(ll,t,cls)=>L.marker(ll,{interactive:false,icon:L.divIcon({className:"maplab "+(cls||""),html:t,iconSize:null})}).addTo(map);
  lab([8.000,98.255],"Bang Tao","water");lab([7.976,98.255],"Surin","water");lab([7.952,98.255],"Kamala","water");lab([7.896,98.262],"Patong","water");lab([7.848,98.268],"Karon","water");lab([7.820,98.272],"Kata","water");lab([7.775,98.283],"Nai Harn","water");
  lab([7.888,98.398],"Phuket Town");lab([7.835,98.345],"Chalong");lab([8.090,98.305],"Nai Yang");lab([8.040,98.350],"Khao Phra Thaeo","green");lab([7.880,98.200],"Marea Andaman","water");
- lab([8.010,98.318],"🏠 noi","home");
+ lab([7.979,98.314],"🏠 noi","home");
  const lg=L.control({position:"bottomleft"});lg.onAdd=()=>{const d=L.DomUtil.create("div","maplegend");d.innerHTML=`<div><span style="background:#f6efdc;border:1px solid #c9bfa8"></span>Insula (contur aproximativ)</div><div><span style="background:#d9cfb8"></span>Drumul principal (402)</div>`;return d;};lg.addTo(map);
 }
 let map=null,markers=[];
@@ -442,7 +442,7 @@ try{
  document.getElementById("map").style.background="#bfe3ec";
  L.tileLayer("https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(map);
  drawBase(map);
- L.circleMarker(HOME,{radius:13,color:"#fff",weight:3,fillColor:"#e4572e",fillOpacity:1}).addTo(map).bindPopup("<b>🏠 Casa noastră</b><br>Bangtao one-room house (poziție aproximativă)").openPopup();
+ L.circleMarker(HOME,{radius:13,color:"#fff",weight:3,fillColor:"#e4572e",fillOpacity:1}).addTo(map).bindPopup("<b>🏠 Casa noastră</b><br>Marbella House · 2/11 Moo 5, Soi Bang Thao 1, Choeng Thale<br><a href=\"https://maps.app.goo.gl/JhGnUmVWE1x7o7W17\" target=\"_blank\" rel=\"noopener\">Deschide în Google Maps</a>").openPopup();
  P.forEach((p,i)=>{const c=CATS[p.c];const m=L.circleMarker(p.ll,{radius:8,color:"#fff",weight:2,fillColor:c.c,fillOpacity:.95}).addTo(map);
   m.bindPopup(`<b>${p.n}</b><br>${c.e} ${c.n}<br>🚕 ${p.h}<br>⏱ ${p.t}<br><a href="${gmap(p.q)}" target="_blank">Traseu ↗</a>`);
   m.on("click",()=>sel(i));markers.push(m);});

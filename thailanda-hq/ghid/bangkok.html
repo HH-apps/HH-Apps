@@ -108,7 +108,7 @@ footer{padding:40px 0 60px;color:var(--muted);font-size:13px}
 <header class="hero"><div class="wrap">
   <div class="kicker">Horațiu & Cristina · Bangkok · 21 ian. – 18 feb. 2027</div>
   <h1>Bangkok pentru noi</h1>
-  <p>Cum e împărțit orașul, cum ne mișcăm, cât costă și ce facem într-o lună. Toate locurile sunt pe hartă, fiecare cu drumul de la apartamentul din Punnawithi.</p>
+  <p>Cum e împărțit orașul, cum ne mișcăm, cât costă și ce facem într-o lună. Toate locurile sunt pe hartă, fiecare cu drumul de la apartament (Regent Orchid, Sukhumvit 101, lângă BTS Punnawithi).</p>
 </div></header>
 
 <nav><div class="wrap">
@@ -399,7 +399,7 @@ function renderCost(){
 rTHB.addEventListener("input",renderCost);rRON.addEventListener("input",renderCost);renderCost();
 
 /* ---------- Locuri ---------- */
-const HOME=[13.6893,100.6091];
+const HOME=[13.69081,100.61108];
 const CATS={
  cowork:{n:"Coworking & networking",c:"#163a5f",e:"💻"},
  muzeu:{n:"Muzee & artă",c:"#7b2d5b",e:"🖼️"},
@@ -410,7 +410,7 @@ const CATS={
  activ:{n:"Activități & piețe",c:"#0f8b8d",e:"✨"}
 };
 const P=[
- {c:"cowork",n:"True Digital Park",ll:[13.6857,100.6105],d:"Hubul de startupuri. Coworking la etajul 6 (clădirea East), Tops, food court ieftin (50–80 THB pe fel), sala Virgin Active. Aici e CO Working Monday.",h:"4 min pe jos, pe pasarela de la BTS Punnawithi",t:"4 min",p:"6.000 THB/lună sau 300 THB/zi",q:"True Digital Park Bangkok"},
+ {c:"cowork",n:"True Digital Park",ll:[13.6857,100.6105],d:"Hubul de startupuri. Coworking la etajul 6 (clădirea East), Tops, food court ieftin (50–80 THB pe fel), sala Virgin Active. Aici e CO Working Monday.",h:"~8 min pe jos, prin BTS Punnawithi și pasarelă",t:"~8 min",p:"6.000 THB/lună sau 300 THB/zi",q:"True Digital Park Bangkok"},
  {c:"cowork",n:"The Hive Prakanong",ll:[13.7146,100.5930],d:"Coworking cu comunitate internațională și multe evenimente. A doua variantă de coworking.",h:"BTS 3 stații până la Phra Khanong, apoi 2 min pe jos",t:"~10 min",p:"de la 4.500 THB/lună",q:"The Hive Prakanong"},
  {c:"cowork",n:"Bartels Asoke",ll:[13.7383,100.5606],d:"Cafenea cu Wi-Fi bun unde se strâng des meetupurile de AI și automatizare, cu coworking după.",h:"BTS direct până la Asok, apoi 5 min pe jos",t:"~22 min",p:"cât consumi",q:"Bartels Asoke Bangkok"},
  {c:"cowork",n:"Bangkok Tech Mixer (vineri)",ll:[13.7405,100.5555],d:"Seară de networking tech, AI și date, gratuită, în fiecare vineri de la 19:00, pe Sukhumvit Soi 8.",h:"BTS direct până la Nana, apoi 5 min pe jos",t:"~25 min",p:"gratuit",q:"Sukhumvit Soi 8 Bangkok"},
@@ -424,18 +424,18 @@ const P=[
  {c:"cultura",n:"Alliance Française Bangkok",ll:[13.7263,100.5452],d:"Filme, expoziții, conferințe și o cafenea franțuzească. Bun pentru evenimente culturale în engleză și franceză.",h:"BTS până la Asok → MRT până la Lumphini, 5 min pe jos",t:"~35 min",p:"depinde de eveniment",q:"Alliance Française Bangkok"},
  {c:"cultura",n:"Goethe-Institut Thailand",ll:[13.7228,100.5437],d:"Proiecții de filme, concerte și discuții, de multe ori gratuite.",h:"BTS până la Asok → MRT până la Lumphini, 10 min pe jos",t:"~40 min",p:"adesea gratuit",q:"Goethe-Institut Bangkok"},
  {c:"cultura",n:"Thailand Cultural Centre",ll:[13.7656,100.5700],d:"Sala mare de spectacole: balet, orchestră, teatru, spectacole thailandeze.",h:"BTS până la Asok → MRT până la Thailand Cultural Centre",t:"~35 min",p:"depinde de spectacol",q:"Thailand Cultural Centre"},
- {c:"muzica",n:"Cloud 11 Hall & Melt Livehouse",ll:[13.6830,100.6082],d:"Sală nouă de concerte pentru ~2.500–3.000 de oameni, plus clubul Melt Livehouse, chiar lângă noi. Verificăm programul pe site-ul Cloud 11.",h:"5–8 min pe jos de la apartament",t:"~7 min",p:"depinde de concert",q:"Cloud 11 Bangkok"},
+ {c:"muzica",n:"Cloud 11 Hall & Melt Livehouse",ll:[13.6830,100.6082],d:"Sală nouă de concerte pentru ~2.500–3.000 de oameni, plus clubul Melt Livehouse, chiar lângă noi. Verificăm programul pe site-ul Cloud 11.",h:"~10 min pe jos",t:"~10 min",p:"depinde de concert",q:"Cloud 11 Bangkok"},
  {c:"muzica",n:"Studio Lam",ll:[13.7305,100.5815],d:"Bar mic cu muzică thailandeză din nord-est (molam) și DJ. Foarte local, foarte fain.",h:"BTS 5 stații până la Thong Lo, 5 min pe jos (Sukhumvit 51)",t:"~17 min",p:"cât consumi",q:"Studio Lam Bangkok"},
  {c:"muzica",n:"Saxophone Pub",ll:[13.7637,100.5380],d:"Jazz și blues live în fiecare seară, din 1987. O instituție a orașului.",h:"BTS direct până la Victory Monument, 3 min pe jos",t:"~40 min",p:"cât consumi",q:"Saxophone Pub Bangkok"},
  {c:"muzica",n:"Brown Sugar",ll:[13.7393,100.5138],d:"Cel mai vechi club de jazz din Bangkok (din 1985). S-a mutat de câteva ori, așa că verificăm adresa înainte. Ultima e în zona Chinatown.",h:"MRT până la Wat Mangkon, apoi câteva minute pe jos",t:"~45 min",p:"cât consumi",q:"Brown Sugar Jazz Bangkok"},
- {c:"cinema",n:"Doc Club & Friends (Cloud 11)",ll:[13.6826,100.6077],d:"Cinema de filme independente și documentare din toată lumea. E și una dintre locațiile Bangkok International Film Festival.",h:"5–8 min pe jos",t:"~7 min",p:"~200 THB",q:"Cloud 11 Doc Club"},
+ {c:"cinema",n:"Doc Club & Friends (Cloud 11)",ll:[13.6826,100.6077],d:"Cinema de filme independente și documentare din toată lumea. E și una dintre locațiile Bangkok International Film Festival.",h:"~10 min pe jos",t:"~10 min",p:"~200 THB",q:"Cloud 11 Doc Club"},
  {c:"cinema",n:"Emprive Cineclub (Emporium)",ll:[13.7305,100.5697],d:"Sală premium cu fotolii mari, filme internaționale în original cu subtitrare.",h:"BTS direct până la Phrom Phong, intri direct în mall",t:"~15 min",p:"~300–500 THB",q:"Emprive Cineclub Emporium"},
  {c:"cinema",n:"Paragon Cineplex (Siam Paragon)",ll:[13.7462,100.5348],d:"Cel mai mare cinema, cu IMAX și săli de lux. Imnul regal se cântă înainte de film și toată lumea se ridică.",h:"BTS direct până la Siam",t:"~25 min",p:"~250–1.000 THB",q:"Paragon Cineplex"},
  {c:"cinema",n:"House Samyan",ll:[13.7330,100.5290],d:"Cinematograf independent mic, cu filme de autor.",h:"BTS până la Asok → MRT până la Sam Yan",t:"~35 min",p:"~150–200 THB",q:"House Samyan"},
  {c:"parc",n:"Benchakitti Park",ll:[13.7291,100.5590],d:"Parc-pădure mare, cu pasarele suspendate peste zone umede. Cel mai frumos pentru alergat dimineața. În zilele cu aer poluat, mai bine nu.",h:"BTS până la Asok, apoi 10–15 min pe jos",t:"~30 min",p:"gratuit",q:"Benchakitti Park"},
  {c:"parc",n:"Lumpini Park",ll:[13.7314,100.5414],d:"Parcul central, cu lac, bărci cu pedale, tai chi dimineața și varani (șopârle mari) liniștiți.",h:"BTS până la Asok → MRT până la Lumphini",t:"~35 min",p:"gratuit",q:"Lumpini Park"},
  {c:"parc",n:"Bang Krachao",ll:[13.6950,100.5680],d:"„Plămânul verde”: o peninsulă cu junglă, într-o buclă a râului. Închiriem biciclete și mergem pe poteci înălțate, printre sate.",h:"Grab ~20 min până la debarcaderul Wat Khlong Toei Nok, apoi barca de traversare",t:"~35 min",p:"barca ~10 THB, bicicleta ~100 THB",q:"Bang Krachao"},
- {c:"parc",n:"Cloud 11 Park",ll:[13.6835,100.6090],d:"Cel mai mare parc pe acoperiș din Bangkok, chiar lângă noi. Bun pentru o plimbare de seară.",h:"5–8 min pe jos",t:"~7 min",p:"gratuit",q:"Cloud 11 Park Bangkok"},
+ {c:"parc",n:"Cloud 11 Park",ll:[13.6835,100.6090],d:"Cel mai mare parc pe acoperiș din Bangkok, chiar lângă noi. Bun pentru o plimbare de seară.",h:"~10 min pe jos",t:"~10 min",p:"gratuit",q:"Cloud 11 Park Bangkok"},
  {c:"activ",n:"Chatuchak Weekend Market",ll:[13.7999,100.5503],d:"Una dintre cele mai mari piețe din lume, cu peste 10.000 de tarabe. Doar sâmbăta și duminica. Venim dimineața, că după-amiaza e foarte cald.",h:"BTS direct până la Mo Chit",t:"~45 min",p:"gratuit",q:"Chatuchak Weekend Market"},
  {c:"activ",n:"Muay Thai la Rajadamnern",ll:[13.7582,100.5085],d:"Cel mai vechi stadion de Muay Thai. Meciurile de seară sunt o experiență intensă.",h:"MRT până la Sam Yot, apoi Grab ~5 min, sau Grab direct",t:"~50 min",p:"bilete de la ~1.500 THB (verificăm)",q:"Rajadamnern Stadium"},
  {c:"activ",n:"Barca pe Chao Phraya, la apus",ll:[13.7190,100.5143],d:"Ne urcăm la debarcaderul Sathorn și mergem spre nord, pe lângă temple. Cea mai ieftină „croazieră” din oraș.",h:"BTS până la Siam → linia Silom până la Saphan Taksin",t:"~40 min",p:"câteva zeci de baht",q:"Sathorn Pier Bangkok"},
@@ -443,7 +443,7 @@ const P=[
  {c:"activ",n:"Jodd Fairs (Rama 9)",ll:[13.7572,100.5660],d:"Piață de seară foarte populară, cu mâncare, haine și localuri mici. Bună pentru o seară relaxată.",h:"BTS până la Asok → MRT până la Phra Ram 9",t:"~35 min",p:"gratuit; mâncarea e ieftină",q:"Jodd Fairs Rama 9"},
  {c:"activ",n:"Curs de gătit thailandez",ll:[13.7300,100.5680],d:"Câteva ore: mergi la piață și gătești 4–5 feluri. Sunt multe școli în zona Sukhumvit și în orașul vechi.",h:"Depinde de școală; multe sunt lângă BTS Phrom Phong sau Thong Lo",t:"~15–20 min",p:"~1.000–2.000 THB (estimat)",q:"Thai cooking class Sukhumvit"}
 ];
-const gmap=q=>`https://www.google.com/maps/dir/?api=1&origin=BTS+Punnawithi+Bangkok&destination=${encodeURIComponent(q)}&travelmode=transit`;
+const gmap=q=>`https://www.google.com/maps/dir/?api=1&origin=13.69081,100.61108&destination=${encodeURIComponent(q)}&travelmode=transit`;
 const on=new Set(Object.keys(CATS));
 const fEl=document.getElementById("filters");
 Object.entries(CATS).forEach(([k,v])=>{const b=document.createElement("button");b.className="fbtn";b.dataset.k=k;b.innerHTML=`<span class="sw" style="background:${v.c}"></span>${v.e} ${v.n}`;b.onclick=()=>{on.has(k)?on.delete(k):on.add(k);b.classList.toggle("off",!on.has(k));refresh();};fEl.appendChild(b);});
@@ -457,7 +457,7 @@ try{
  map=L.map("map",{scrollWheelZoom:false}).setView([13.735,100.555],12);
  L.tileLayer("https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(map);
  drawBase(map);
- L.circleMarker(HOME,{radius:13,color:"#fff",weight:3,fillColor:"#e4572e",fillOpacity:1}).addTo(map).bindPopup("<b>🏠 Apartamentul nostru</b><br>Lângă BTS Punnawithi").openPopup();
+ L.circleMarker(HOME,{radius:13,color:"#fff",weight:3,fillColor:"#e4572e",fillOpacity:1}).addTo(map).bindPopup("<b>🏠 Apartamentul nostru</b><br>Regent Orchid Condominium · 299/9 Sukhumvit 101, Phra Khanong · ~4 min de BTS Punnawithi<br><a href=\"https://maps.app.goo.gl/uZsE18Z25CQVgjSj6\" target=\"_blank\" rel=\"noopener\">Deschide în Google Maps</a>").openPopup();
  P.forEach((p,i)=>{const c=CATS[p.c];const m=L.circleMarker(p.ll,{radius:8,color:"#fff",weight:2,fillColor:c.c,fillOpacity:.95}).addTo(map);
   m.bindPopup(`<b>${p.n}</b><br>${c.e} ${c.n}<br>🚆 ${p.h}<br>⏱ ${p.t}<br><a href="${gmap(p.q)}" target="_blank">Traseu ↗</a>`);
   m.on("click",()=>sel(i));markers.push(m);});
@@ -474,7 +474,7 @@ function drawBase(map){
  const lab=(ll,t,cls)=>L.marker(ll,{interactive:false,icon:L.divIcon({className:"maplab "+(cls||""),html:t,iconSize:null})}).addTo(map);
  lab([13.7525,100.4835],"Orașul vechi");lab([13.7395,100.5035],"Chinatown");lab([13.7835,100.5345],"Ari");lab([13.8085,100.5385],"Chatuchak");
  lab([13.7215,100.5245],"Silom / Sathorn");lab([13.7495,100.5395],"Siam");lab([13.7335,100.5735],"Sukhumvit");lab([13.6845,100.5615],"Bang Krachao (junglă)","green");
- lab([13.7685,100.4985],"Râul Chao Phraya","water");lab([13.7105,100.6085],"Phra Khanong / On Nut");lab([13.6935,100.6185],"🏠 noi","home");
+ lab([13.7685,100.4985],"Râul Chao Phraya","water");lab([13.7105,100.6085],"Phra Khanong / On Nut");lab([13.6885,100.6178],"🏠 noi","home");
  const lg=L.control({position:"bottomleft"});lg.onAdd=()=>{const d=L.DomUtil.create("div","maplegend");d.innerHTML=`<div><span style="background:#7cc142"></span>BTS Sukhumvit (linia noastră)</div><div><span style="background:#1f7a3a"></span>BTS Silom</div><div><span style="background:#2b5fa8"></span>MRT (metrou)</div><div><span style="background:#7fc4d6"></span>Râul Chao Phraya</div>`;return d;};lg.addTo(map);
 }
 function sel(i){document.querySelectorAll(".place").forEach(e=>e.classList.remove("sel"));const el=document.getElementById("pl"+i);el.classList.add("sel");}

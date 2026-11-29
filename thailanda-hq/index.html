@@ -4,144 +4,240 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Thailanda HQ</title>
-<meta name="theme-color" content="#e4572e">
+<meta name="theme-color" content="#D9F4F5">
 <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Thailanda HQ">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+Thai:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fbf7f1; --ink:#1f2328; --muted:#5d6470; --card:#fff; --line:#ece4d8;
-  --gold:#d99a2b; --teal:#0f8b8d; --coral:#e4572e; --navy:#163a5f; --soft:#fff4e0; --plum:#7b2d5b;
-  --r:16px; --tabh:64px;
+  --bg:#F5FBFB; --sand:#FBF7EF; --ink:#0B1820; --muted:#5B6E76; --card:#fff; --line:#D7ECEE;
+  --sea:#12B5C2; --sea-deep:#0A8796; --lagoon:#E3F6F7; --cyan:#3CCFE6;
+  --gold:#C9A04A; --gold-soft:#FBF3E1; --coral:#EF7A5D; --coral-soft:#FDEDE7;
+  --teal:var(--sea-deep); --navy:var(--ink); --soft:var(--lagoon);
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --mono:"Space Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r:18px; --tabh:66px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px)}
-a{color:var(--teal);font-weight:600;text-decoration:none}
-button{font:inherit;cursor:pointer}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.5;padding-bottom:calc(var(--tabh) + env(safe-area-inset-bottom) + 12px);-webkit-font-smoothing:antialiased}
+a{color:var(--sea-deep);font-weight:600;text-decoration:none}
+button{font:inherit;cursor:pointer;color:inherit}
 .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+svg.i{width:22px;height:22px;flex:none;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+svg.i.s{width:18px;height:18px}
+svg.i.l{width:30px;height:30px}
 
-/* header */
-header{background:linear-gradient(160deg,#f6b26b 0%,#e4572e 55%,#7b2d5b 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 14px) 0 18px}
+/* header: lagună deschisă + val */
+header{position:relative;background:linear-gradient(180deg,#D9F4F5 0%,#EEFAFA 70%,var(--bg) 100%);color:var(--ink);padding:calc(env(safe-area-inset-top) + 14px) 0 30px}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='14' viewBox='0 0 60 14'%3E%3Cpath d='M0 8c7.5 0 7.5-6 15-6s7.5 6 15 6 7.5-6 15-6 7.5 6 15 6' fill='none' stroke='%2312B5C2' stroke-opacity='.35' stroke-width='1.6'/%3E%3C/svg%3E") repeat-x;opacity:.9}
 .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand{font-weight:800;font-size:18px;letter-spacing:.02em}
-.sync{font-size:12px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 10px;white-space:nowrap}
-.sync.off{background:rgba(0,0,0,.25)}
-.me{display:flex;gap:4px;background:rgba(255,255,255,.16);border-radius:999px;padding:3px}
-.me button{border:0;background:transparent;color:#fff;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700;opacity:.75}
-.me button.on{background:#fff;color:var(--coral);opacity:1}
-.me button{display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;letter-spacing:-.01em}
+.brand .logo{width:38px;height:38px;border-radius:12px;background:var(--sea);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(18,181,194,.35)}
+.brand .logo svg.i{width:24px;height:24px;stroke-width:1.7}
+.brand small{display:block;font-family:var(--mono);font-size:10.5px;font-weight:400;color:var(--sea-deep);letter-spacing:.06em;text-transform:uppercase}
+.sync{font-family:var(--mono);font-size:11px;background:#fff;border:1px solid var(--line);color:var(--sea-deep);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.sync.off{background:var(--coral-soft);color:#a3412a;border-color:#f6c9bb}
+.me{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px}
+.me button{border:0;background:transparent;color:var(--muted);border-radius:999px;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px;padding:3px 10px 3px 3px}
+.me button.on{background:var(--sea);color:#fff}
+#hello{color:var(--muted)!important;opacity:1!important;font-size:13px}
 .av{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;vertical-align:middle}
 .av.sm{width:16px;height:16px;margin-right:4px;vertical-align:-3px}
 
-/* tabs */
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--tabh)}
-nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;font-weight:700;color:var(--muted)}
-nav.tabs button span{font-size:22px;line-height:1}
-nav.tabs button.on{color:var(--coral)}
+/* bara de jos */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs .in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--tabh)}
+nav.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--muted)}
+nav.tabs button .ti{width:42px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;transition:background .2s}
+nav.tabs button.on{color:var(--sea-deep)}
+nav.tabs button.on .ti{background:var(--lagoon)}
 
-section.view{display:none;padding-top:18px}
+section.view{display:none;padding-top:8px}
 section.view.on{display:block}
-h2{font-size:22px;margin:4px 0 4px}
+h2{font-size:26px;font-weight:700;letter-spacing:-.02em;margin:6px 0 4px}
 .lead{color:var(--muted);margin:0 0 14px;font-size:15px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px;box-shadow:0 4px 14px rgba(60,40,10,.05)}
-.tag{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--coral)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin:0 0 12px;box-shadow:0 6px 18px rgba(10,135,150,.06)}
+.tag{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:var(--sea-deep);display:flex;align-items:center;gap:6px}
+.tag::before{content:"//";color:var(--gold)}
 .sub{color:var(--muted);font-size:13px}
-.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:#eef2f7;color:var(--navy)}
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;padding:3px 10px;border-radius:999px;background:var(--lagoon);color:var(--sea-deep)}
 
-/* home */
-.hero{background:linear-gradient(135deg,#fff 0%,var(--soft) 100%)}
-.big{font-size:40px;font-weight:800;color:var(--navy);line-height:1}
-.bigsub{font-size:15px;color:var(--muted);margin-top:4px}
+/* acasă */
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#fff 0%,#fff 45%,var(--lagoon) 100%)}
+.hero::after{content:"";position:absolute;right:-26px;top:-20px;width:150px;height:150px;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A8796' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 20c-3-2-4.2-5-4-8.5 2.4 1.3 4 4 4 8.5zM12 20c3-2 4.2-5 4-8.5-2.4 1.3-4 4-4 8.5zM12 20c-1.6-3.2-1.6-7.6 0-12 1.6 4.4 1.6 8.8 0 12zM12 20c-4 0-7-2-8.5-5.2 3.2 0 6.3 1.6 8.5 5.2zM12 20c4 0 7-2 8.5-5.2-3.2 0-6.3 1.6-8.5 5.2z'/%3E%3C/svg%3E") no-repeat center/contain;pointer-events:none}
+.big{font-size:46px;font-weight:700;color:var(--ink);line-height:1;letter-spacing:-.03em;margin-top:6px}
+.bigsub{font-size:15px;color:var(--muted);margin-top:6px}
 .clocks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
-.clock{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.clock b{font-size:22px;color:var(--navy)}
+.clock{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.clock .sub{display:flex;align-items:center;gap:6px}
+.clock b{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--ink)}
 .visa{margin-top:14px}
-.bar{height:10px;border-radius:999px;background:#efe6d8;overflow:hidden;margin:6px 0 4px}
-.bar div{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold),var(--coral));border-radius:999px}
-.dl{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
+.bar{height:8px;border-radius:999px;background:var(--lagoon);overflow:hidden;margin:6px 0 4px}
+.bar div{height:100%;background:linear-gradient(90deg,var(--cyan),var(--sea),var(--gold));border-radius:999px}
+.dl{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
 .dl:last-child{border-bottom:0}
-.dl .d{min-width:56px;text-align:center;background:var(--soft);border-radius:10px;padding:4px 6px;font-weight:800;color:var(--navy);font-size:13px;line-height:1.2}
-.dl .d small{display:block;font-weight:600;color:var(--muted);font-size:11px}
+.dl .d{min-width:58px;text-align:center;background:var(--lagoon);border-radius:12px;padding:5px 6px;font-weight:700;color:var(--ink);font-size:13px;line-height:1.2}
+.dl .d small{display:block;font-family:var(--mono);font-weight:400;color:var(--muted);font-size:10.5px}
 .dl.past{opacity:.45}
-.dl.soon .d{background:var(--coral);color:#fff}.dl.soon .d small{color:#fff}
-.dl .t{font-weight:700}
-.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.quick a{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);font-size:14px}
+.dl.soon .d{background:var(--sea);color:#fff}.dl.soon .d small{color:#e6fbfc}
+.dl .t{font-weight:600}
+.quick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.quick a{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);font-size:14px;font-weight:500}
+.quick a svg.i{color:var(--sea-deep)}
 
-/* reservations */
+/* rezervări */
 .res .head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
-.res h3{margin:2px 0 6px;font-size:17px}
-.st{border:0;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;white-space:nowrap}
-.st.todo{background:#fde8e1;color:#9a2d10}
-.st.req{background:#fff4e0;color:#8a5a00}
-.st.ok{background:#e3f4ee;color:#1d6b4f}
-.st.cancel{background:#eceaea;color:#6b6b6b;text-decoration:line-through}
+.res h3{margin:4px 0 6px;font-size:17px;font-weight:600}
+.st{border:0;border-radius:999px;padding:5px 12px;font-family:var(--mono);font-size:11px;white-space:nowrap}
+.st.todo{background:var(--coral-soft);color:#a3412a}
+.st.req{background:var(--gold-soft);color:#7b5a12}
+.st.ok{background:var(--lagoon);color:var(--sea-deep)}
+.st.cancel{background:#eef1f2;color:#6b7a80;text-decoration:line-through}
 .res ul{margin:4px 0 8px;padding-left:18px}.res li{margin:3px 0;font-size:14.5px}
 .res .links{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .res .links a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 11px;background:#fff}
-.res .warn{background:#fff1ec;border-left:4px solid var(--coral);padding:8px 10px;border-radius:0 8px 8px 0;font-size:13.5px;margin:6px 0}
-textarea.note{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;background:#fffdf9}
+.res .warn{background:var(--gold-soft);border-left:3px solid var(--gold);padding:8px 10px;border-radius:0 10px 10px 0;font-size:13.5px;margin:6px 0}
+textarea.note{width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;padding:8px 10px;font:inherit;font-size:14px;resize:vertical;background:var(--bg)}
 .by{font-size:12px;color:var(--muted);margin-top:4px}
 
-/* lists */
+/* liste */
 .lchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:8px;scrollbar-width:none}
-.lchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;white-space:nowrap}
-.lchips button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.lchips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:6px}
+.lchips button.on{background:var(--sea);color:#fff;border-color:var(--sea)}
 .prog{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
 .item{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
 .item:last-child{border-bottom:0}
-.item input{width:22px;height:22px;margin-top:1px;accent-color:var(--teal);flex:none}
+.item input{width:22px;height:22px;margin-top:1px;accent-color:var(--sea);flex:none}
 .item .tx{flex:1}
 .item.done .tx>span{text-decoration:line-through;color:var(--muted)}
-.item .who{display:block;font-size:12px;color:var(--teal);font-weight:600}
-.item .del{border:0;background:none;color:#b9b3a8;font-size:18px;padding:0 4px}
+.item .who{display:block;font-size:12px;color:var(--sea-deep);font-weight:600}
+.item .del{border:0;background:none;color:#a9bcc1;font-size:18px;padding:0 4px}
 .add{display:flex;gap:8px;margin-top:10px}
-.add input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:15px}
-.add button{border:0;background:var(--coral);color:#fff;border-radius:10px;padding:0 16px;font-weight:800}
+.add input{flex:1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;background:var(--bg)}
+.add button{border:0;background:var(--sea);color:#fff;border-radius:12px;padding:0 16px;font-weight:700;font-size:18px}
 
-/* guides */
+/* ghiduri */
 .guide{display:flex;gap:14px;align-items:center;cursor:pointer}
-.guide .ic{font-size:34px;width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex:none}
-.guide h3{margin:0 0 2px;font-size:17px}
-.guide.now{border:2px solid var(--teal)}
+.guide .ic{width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--lagoon)!important;color:var(--sea-deep)}
+.guide .ic.gold{background:var(--gold-soft)!important;color:#9a7426}
+.guide .ic.coral{background:var(--coral-soft)!important;color:#c2553a}
+.guide h3{margin:0 0 2px;font-size:17px;font-weight:600}
+.guide.now{border:2px solid var(--sea)}
 #viewer{position:fixed;inset:0;z-index:100;background:#fff;display:none;flex-direction:column}
 #viewer.on{display:flex}
 #viewer .vbar{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) 12px 8px;border-bottom:1px solid var(--line);background:var(--bg)}
-#viewer .vbar button{border:0;background:var(--coral);color:#fff;border-radius:999px;padding:7px 14px;font-weight:800}
+#viewer .vbar button{display:flex;align-items:center;gap:4px;border:0;background:var(--sea);color:#fff;border-radius:999px;padding:7px 14px;font-weight:700}
 #viewer iframe{flex:1;border:0;width:100%}
 
-footer.author{margin:26px 0 10px;text-align:center;font-size:12px;color:var(--muted)}
+footer.author{margin:26px 0 10px;text-align:center;font-family:var(--mono);font-size:11px;color:var(--muted)}
 footer.author a{color:var(--muted)}
-.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--navy);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabh) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:60}
 .toast.on{opacity:1}
 
 /* vreme + schimb valutar */
 .wx{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.wxc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.wxc{background:linear-gradient(180deg,#fff,var(--bg));border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .wxc .now{display:flex;align-items:center;gap:8px;margin:2px 0}
-.wxc .now b{font-size:26px;color:var(--navy)}
-.wxc .ico{font-size:28px;line-height:1}
-.wxc .days{display:flex;justify-content:space-between;gap:4px;margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
-.wxc .days div b{display:block;color:var(--ink);font-size:13px}
+.wxc .now b{font-size:30px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.wxc .ico{color:var(--sea-deep);line-height:0}
+.wxc .ico svg.i{width:34px;height:34px;stroke-width:1.4}
+.wxc .sub b{color:var(--ink)}
+.wxc .days{display:flex;justify-content:space-between;gap:4px;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-family:var(--mono);font-size:11px;color:var(--muted);text-align:center}
+.wxc .days div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wxc .days svg.i{width:20px;height:20px;color:var(--sea-deep);stroke-width:1.5}
 .fx{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
-.fx label{min-width:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
-.fx label span{min-width:52px;font-weight:800;color:var(--navy)}
-.fx input{flex:1;width:100%;border:0;font:inherit;font-size:20px;font-weight:700;color:var(--ink);background:transparent;min-width:0;outline:none}
+.fx label{min-width:0;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px}
+.fx label span{min-width:58px;font-family:var(--mono);font-size:13px;color:var(--sea-deep)}
+.fx label span i{font-style:normal;display:inline-block;width:20px;text-align:center;color:var(--gold);font-family:var(--sans);font-weight:700}
+.fx input{flex:1;width:100%;border:0;font:inherit;font-size:21px;font-weight:600;color:var(--ink);background:transparent;min-width:0;outline:none}
 .fxq{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.fxq button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;color:var(--navy)}
+.fxq button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 11px;font-family:var(--mono);font-size:12px;color:var(--sea-deep)}
+
+/* thai: traducător + ghid vocal */
+.tr textarea{width:100%;min-height:76px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical;background:var(--bg);margin-top:8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.btn{border:0;border-radius:999px;padding:9px 15px;font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:7px;background:var(--sea);color:#fff}
+.btn.ghost{background:#fff;color:var(--sea-deep);border:1px solid var(--line)}
+.seg{display:inline-flex;background:var(--lagoon);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--sea-deep)}
+.seg button.on{background:#fff;box-shadow:0 2px 6px rgba(10,135,150,.15);color:var(--ink)}
+.vctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+.search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:8px 12px;margin-top:10px;color:var(--muted)}
+.search input{flex:1;border:0;background:transparent;font:inherit;font-size:15px;outline:none;color:var(--ink);min-width:0}
+.vcats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:10px 0 4px;padding-bottom:4px}
+.vcats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--muted)}
+.vcats button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ph{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.ph:last-child{border-bottom:0}
+.ph .tx{flex:1;min-width:0}
+.ph .ro{font-size:13.5px;color:var(--muted)}
+.ph .th{font-size:21px;font-weight:600;line-height:1.35;color:var(--ink);font-family:"Noto Sans Thai","Thonburi","Leelawadee UI",var(--sans)}
+.ph .rm{font-family:var(--mono);font-size:12.5px;color:var(--sea-deep)}
+.ph .play{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--lagoon);color:var(--sea-deep);display:flex;align-items:center;justify-content:center}
+.ph .play.on{background:var(--sea);color:#fff}
+.vgrp{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:14px 0 0}
+.note-s{font-size:12.5px;color:var(--muted);background:var(--gold-soft);border-radius:12px;padding:8px 10px;margin-top:10px}
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<!-- Casă thai (sala) cu acoperiș ascuțit și „chofa” la capete -->
+<symbol id="i-sala" viewBox="0 0 24 24"><path d="M12 2.6v1.8"/><path d="M3.2 11.6 12 4.4l8.8 7.2"/><path d="M3.2 11.6 2 10.1M20.8 11.6 22 10.1"/><path d="M6 12.6 12 8l6 4.6"/><path d="M7 12.2V20h10v-7.8"/><path d="M10.4 20v-4.2h3.2V20"/><path d="M4.5 20h15"/></symbol>
+<!-- Chedi (stupa) -->
+<symbol id="i-chedi" viewBox="0 0 24 24"><path d="M12 2v3.2"/><path d="M10.8 5.6h2.4M10.2 7.3h3.6"/><path d="M7.6 14c0-3.3 2-5.7 4.4-6.4 2.4.7 4.4 3.1 4.4 6.4"/><path d="M6 14.2h12M5 17h14M3.8 20h16.4"/><path d="M8 17v3M16 17v3"/></symbol>
+<!-- Prang (Wat Arun) pentru Bangkok -->
+<symbol id="i-prang" viewBox="0 0 24 24"><path d="M12 2v2.6"/><path d="M9.6 20.5V12c0-3.4 1.2-5.8 2.4-7.2 1.2 1.4 2.4 3.8 2.4 7.2v8.5"/><path d="M10 10h4M9.7 13.5h4.6"/><path d="M4.2 20.5v-4.2c0-1.9.7-3.2 1.6-4.2.9 1 1.6 2.3 1.6 4.2v4.2M16.6 20.5v-4.2c0-1.9.7-3.2 1.6-4.2.9 1 1.6 2.3 1.6 4.2v4.2"/><path d="M2.5 20.5h19"/></symbol>
+<!-- Insulă cu palmier și valuri pentru Phuket -->
+<symbol id="i-island" viewBox="0 0 24 24"><path d="M11.4 18.4c.3-4.4 1.2-7.4 2.7-9.6"/><path d="M14.1 8.8c-1.8-2-4.8-2.3-7-.6M14.1 8.8c.6-2.6 3.3-4 5.6-3.3M14.1 8.8c2.2-.1 4.3 1.3 5 3.3M14.1 8.8c-1.6 1-2.7 3-2.6 5.2"/><path d="M2.5 21c1.6-1.1 3.2-1.1 4.8 0s3.2 1.1 4.7 0 3.2-1.1 4.8 0 3.1 1.1 4.7 0"/><path d="M7 18.6c2.8-.8 6.6-.8 9.6 0"/></symbol>
+<!-- Floare de lotus -->
+<symbol id="i-lotus" viewBox="0 0 24 24"><path d="M12 19.5c-3-2-4.2-5-4-8.4 2.4 1.3 4 4 4 8.4zM12 19.5c3-2 4.2-5 4-8.4-2.4 1.3-4 4-4 8.4zM12 19.5c-1.6-3.2-1.6-7.5 0-11.8 1.6 4.3 1.6 8.6 0 11.8zM12 19.5c-4 0-7-2-8.5-5.1 3.2 0 6.3 1.6 8.5 5.1zM12 19.5c4 0 7-2 8.5-5.1-3.2 0-6.3 1.6-8.5 5.1z"/><path d="M8.5 21.5h7"/></symbol>
+<!-- Manuscris pe frunză de palmier (bai lan) pentru liste -->
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M2.5 8c0-1 .7-1.7 1.7-1.7h15.6c1 0 1.7.7 1.7 1.7s-.7 1.7-1.7 1.7H4.2c-1 0-1.7-.7-1.7-1.7z"/><path d="M2.5 13.2c0-1 .7-1.7 1.7-1.7h15.6c1 0 1.7.7 1.7 1.7s-.7 1.7-1.7 1.7H4.2c-1 0-1.7-.7-1.7-1.7z"/><path d="M9.5 8h8M9.5 13.2h6"/><path d="M6.3 8v12.5M6.3 20.5l-1.6 1.2M6.3 20.5l1.6 1.2"/><circle cx="6.3" cy="8" r=".6"/><circle cx="6.3" cy="13.2" r=".6"/></symbol>
+<!-- Bilet (boarding pass) cu lotus mic -->
+<symbol id="i-ticket" viewBox="0 0 24 24"><path d="M3 7.5a1.5 1.5 0 0 1 1.5-1.5h15A1.5 1.5 0 0 1 21 7.5v2.3a2.2 2.2 0 0 0 0 4.4v2.3a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 16.5v-2.3a2.2 2.2 0 0 0 0-4.4z"/><path d="M15 6v2M15 11v2M15 16v2"/><path d="M6.5 12.6 9 10.4l2.5 2.2M7.5 14h3"/></symbol>
+<!-- Bulă de vorbă cu litera thai ก -->
+<symbol id="i-speak" viewBox="0 0 24 24"><path d="M4.5 4.5h15a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5v-3.5h-1A1.5 1.5 0 0 1 3 15V6a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M9.2 13.2V9.6c0-1 .9-1.8 2.8-1.8s2.8.8 2.8 1.8v3.6"/><path d="M9.2 9.6c-.7 0-1.1-.4-1.1-.9"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24"><path d="M2.5 12.5 6 13l3-3-5.5-3 1.6-1.4 7.4 1.6 3.6-3.6c.9-.9 2.3-1.1 2.9-.5.6.6.4 2-.5 2.9L14.9 10l1.6 7.4-1.4 1.6-3-5.5-3 3 .5 3.5-1.2 1.2-1.6-3.3-3.3-1.6z"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="13" rx="2.6"/><path d="M9 7V5.2c0-.7.5-1.2 1.2-1.2h3.6c.7 0 1.2.5 1.2 1.2V7"/><path d="M8.5 11v5.5M15.5 11v5.5"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 7.5v9M10 7.5h3a2 2 0 0 1 0 4h-3h3.4a2.25 2.25 0 0 1 0 4.5H10"/><path d="M11.6 6.3v1.2M11.6 16.5v1.2"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13h2M14 13h2M8 16.5h2"/></symbol>
+<symbol id="i-passport" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10.5" r="3"/><path d="M9 10.5h6M12 7.5c-.9.9-.9 5.1 0 6"/><path d="M9 17h6"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 5.8v5.4c0 4.4 2.9 8 7 9.8 4.1-1.8 7-5.4 7-9.8V5.8z"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8.5h10.5a2.5 2.5 0 1 0-2.5-2.5"/><path d="M3 12.5h15a2.5 2.5 0 1 1-2.5 2.5"/><path d="M3 16.5h7"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3 2.8-4.8 5.5-4.8s4.9 1.8 5.5 4.8"/><circle cx="16.5" cy="9.5" r="2.4"/><path d="M15.5 14.3c2.7-.3 4.6 1.3 5.1 4.2"/></symbol>
+<symbol id="i-bed" viewBox="0 0 24 24"><path d="M3 18.5V6.5M3 14h18v4.5M21 14v-2.5a3 3 0 0 0-3-3h-7V14"/><circle cx="7" cy="11" r="1.8"/></symbol>
+<symbol id="i-health" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M2.5 18.5h19l-1.5-2.5H4z"/></symbol>
+<symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M14.5 6 8.5 12l6 6"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 7.5h3l1.5-2h7l1.5 2h3a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.4"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+<!-- Vreme: soare cu raze ascuțite, ca flăcările kranok -->
+<symbol id="w-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5 13 5.5h-2zM12 21.5l-1-3h2zM2.5 12l3-1v2zM21.5 12l-3 1v-2zM5.3 5.3l2.9 1.4-1.5 1.5zM18.7 18.7l-2.9-1.4 1.5-1.5zM5.3 18.7l1.4-2.9 1.5 1.5zM18.7 5.3l-1.4 2.9-1.5-1.5z"/></symbol>
+<symbol id="w-suncloud" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M9 2.5v1.5M3 8.5h1.5M4.8 4.3l1 1M13.2 4.3l-1 1"/><path d="M8 19.5h10a3.5 3.5 0 0 0 .3-7 4.8 4.8 0 0 0-9.1 1.3A2.9 2.9 0 0 0 8 19.5z"/></symbol>
+<symbol id="w-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10.5a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.5 1.5A3.3 3.3 0 0 0 7 18.5z"/></symbol>
+<symbol id="w-rain" viewBox="0 0 24 24"><path d="M7 15h10.5a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7.4 8.5 3.3 3.3 0 0 0 7 15z"/><path d="M8.5 18l-1 2.5M12.5 18l-1 2.5M16.5 18l-1 2.5"/></symbol>
+<symbol id="w-storm" viewBox="0 0 24 24"><path d="M7 15h10.5a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7.4 8.5 3.3 3.3 0 0 0 7 15z"/><path d="m12.5 15-2 3.5h3l-2 3.5"/></symbol>
+<symbol id="w-fog" viewBox="0 0 24 24"><path d="M7 13h10.5a3.5 3.5 0 0 0 .3-7 4.8 4.8 0 0 0-9.1 1.3A2.9 2.9 0 0 0 7 13z"/><path d="M4 16.5h16M6 19.5h12"/></symbol>
+</svg>
+
 
 <header><div class="wrap">
   <div class="top">
-    <div class="brand">🇹🇭 Thailanda HQ</div>
+    <div class="brand"><span class="logo"><svg class="i "><use href="#i-chedi"/></svg></span><span>Thailanda HQ<small>Bangkok · Phuket · 2027</small></span></div>
     <span class="sync" id="sync">…</span>
   </div>
   <div class="top" style="margin-top:10px">
@@ -159,8 +255,8 @@ footer.author a{color:var(--muted)}
     <div class="big" id="phaseBig"></div>
     <div class="bigsub" id="phaseSub"></div>
     <div class="clocks">
-      <div class="clock"><div class="sub">🇷🇴 Acasă</div><b id="clkRO"></b></div>
-      <div class="clock"><div class="sub">🇹🇭 Thailanda</div><b id="clkTH"></b></div>
+      <div class="clock"><div class="sub"><svg class="i s"><use href="#i-sala"/></svg>România</div><b id="clkRO"></b></div>
+      <div class="clock"><div class="sub"><svg class="i s"><use href="#i-chedi"/></svg>Thailanda</div><b id="clkTH"></b></div>
     </div>
     <div class="visa" id="visaBox"></div>
   </div>
@@ -174,9 +270,9 @@ footer.author a{color:var(--muted)}
   <div class="card" id="fxCard">
     <div class="tag">Schimb valutar</div>
     <div class="fx">
-      <label><span>🇹🇭 THB</span><input id="fxTHB" inputmode="decimal" autocomplete="off"></label>
-      <label><span>🇪🇺 EUR</span><input id="fxEUR" inputmode="decimal" autocomplete="off"></label>
-      <label><span>🇷🇴 RON</span><input id="fxRON" inputmode="decimal" autocomplete="off"></label>
+      <label><span><i>฿</i> THB</span><input id="fxTHB" inputmode="decimal" autocomplete="off"></label>
+      <label><span><i>€</i> EUR</span><input id="fxEUR" inputmode="decimal" autocomplete="off"></label>
+      <label><span><i>L</i> RON</span><input id="fxRON" inputmode="decimal" autocomplete="off"></label>
     </div>
     <div class="fxq" id="fxQuick"></div>
     <div class="sub" id="fxUpd" style="margin-top:6px"></div>
@@ -189,14 +285,14 @@ footer.author a{color:var(--muted)}
   </div>
 
   <div class="card">
-    <div class="tag" style="margin-bottom:8px">Rapid</div>
+    <div class="tag">Rapid</div>
     <div class="quick">
-      <a href="https://tdac.immigration.go.th" target="_blank" rel="noopener">📝 TDAC (card sosire)</a>
-      <a href="https://www.iqair.com/thailand/bangkok" target="_blank" rel="noopener">🌫️ Aer Bangkok</a>
-      <a href="https://www.flydubai.com/en/" target="_blank" rel="noopener">✈️ flydubai</a>
-      <a href="https://www.airbnb.com/trips" target="_blank" rel="noopener">🏠 Airbnb Trips</a>
-      <a href="https://www.meetup.com/bangkok-digital-nomads/" target="_blank" rel="noopener">👥 Meetup nomazi</a>
-      <a href="tel:1155">🚓 Poliția turistică 1155</a>
+      <a href="https://tdac.immigration.go.th" target="_blank" rel="noopener"><svg class="i "><use href="#i-passport"/></svg>TDAC (card sosire)</a>
+      <a href="https://www.iqair.com/thailand/bangkok" target="_blank" rel="noopener"><svg class="i "><use href="#i-wind"/></svg>Aer Bangkok</a>
+      <a href="https://www.flydubai.com/en/" target="_blank" rel="noopener"><svg class="i "><use href="#i-plane"/></svg>flydubai</a>
+      <a href="https://www.airbnb.com/trips" target="_blank" rel="noopener"><svg class="i "><use href="#i-bed"/></svg>Airbnb Trips</a>
+      <a href="https://www.meetup.com/bangkok-digital-nomads/" target="_blank" rel="noopener"><svg class="i "><use href="#i-people"/></svg>Meetup nomazi</a>
+      <a href="tel:1155"><svg class="i "><use href="#i-shield"/></svg>Poliția turistică 1155</a>
     </div>
   </div>
 </section>
@@ -224,14 +320,47 @@ footer.author a{color:var(--muted)}
 <!-- GHIDURI -->
 <section class="view" id="v-guides">
   <h2>Ghiduri</h2>
-  <p class="lead">Ghidurile Cristinei pentru Bangkok și Phuket, cu harta și locurile, plus ghidul de pregătire. Se deschid aici în aplicație.</p>
-  <div class="card guide" data-src="ghid/bangkok.html" id="g-bkk"><div class="ic" style="background:#fde8e1">🏙️</div><div><h3>Bangkok pentru noi</h3><div class="sub">Zone, hartă, transport, costuri, săptămâna tipică · de Cristina</div><span class="pill" style="margin-top:6px">21 ian. – 18 feb.</span></div></div>
-  <div class="card guide" data-src="ghid/phuket.html" id="g-hkt"><div class="ic" style="background:#e3f4f4">🏝️</div><div><h3>Phuket pentru noi</h3><div class="sub">Plaje, Bang Tao, transport fără scuter, costuri · de Cristina</div><span class="pill" style="margin-top:6px">18 feb. – 18 mar.</span></div></div>
-  <div class="card guide" data-src="ghid/enciclopedie.html" id="g-enc"><div class="ic" style="background:#efe6f7">📚</div><div><h3>Enciclopedia Thailandei</h3><div class="sub">Istorie, cultură, regi, temple, hărți, imagini și clipuri · RO / EN / TH</div></div></div>
-  <div class="card guide" data-src="ghid/pregatire.html" id="g-prep"><div class="ic" style="background:var(--soft)">🧳</div><div><h3>Ghidul de pregătire</h3><div class="sub">Viză, TDAC, bani, siguranță, contacte, buget</div></div></div>
+  <p class="lead">Ghidurile Cristinei pentru Bangkok și Phuket, cu harta și locurile, enciclopedia Thailandei și ghidul de pregătire. Se deschid aici în aplicație.</p>
+  <div class="card guide" data-src="ghid/bangkok.html" id="g-bkk"><div class="ic"><svg class="i l"><use href="#i-prang"/></svg></div><div><h3>Bangkok pentru noi</h3><div class="sub">Zone, hartă, transport, costuri, săptămâna tipică · de Cristina</div><span class="pill" style="margin-top:6px">21 ian. – 18 feb.</span></div></div>
+  <div class="card guide" data-src="ghid/phuket.html" id="g-hkt"><div class="ic"><svg class="i l"><use href="#i-island"/></svg></div><div><h3>Phuket pentru noi</h3><div class="sub">Plaje, Bang Tao, transport fără scuter, costuri · de Cristina</div><span class="pill" style="margin-top:6px">18 feb. – 18 mar.</span></div></div>
+  <div class="card guide" data-src="ghid/enciclopedie.html" id="g-enc"><div class="ic gold"><svg class="i l"><use href="#i-lotus"/></svg></div><div><h3>Enciclopedia Thailandei</h3><div class="sub">Istorie, cultură, regi, temple, hărți, imagini și clipuri · RO / EN / TH</div></div></div>
+  <div class="card guide" data-src="ghid/pregatire.html" id="g-prep"><div class="ic coral"><svg class="i l"><use href="#i-bag"/></svg></div><div><h3>Ghidul de pregătire</h3><div class="sub">Viză, TDAC, bani, siguranță, contacte, buget</div></div></div>
   <div class="card">
     <div class="tag">Urgențe</div>
     <p style="margin:6px 0 0;font-size:15px"><b>191</b> poliție · <b>1669</b> ambulanță · <b>1155</b> poliția turistică<br>Ambasada României: <a href="tel:+6622402522">+66 2 240 2522</a> · <a href="mailto:bangkok@mae.ro">bangkok@mae.ro</a></p>
+  </div>
+</section>
+
+
+<!-- THAI -->
+<section class="view" id="v-thai">
+  <h2>Vorbim thai</h2>
+  <p class="lead">Traducător rapid și 200 de cuvinte și expresii, cu voce în thailandeză.</p>
+
+  <div class="card tr">
+    <div class="tag">Traducător română ↔ thai</div>
+    <textarea id="trText" placeholder="Scrie aici, de ex. „Unde e piața de seară?”"></textarea>
+    <div class="btnrow">
+      <button class="btn" id="trRoTh">RO → TH <svg class="i s"><use href="#i-ext"/></svg></button>
+      <button class="btn ghost" id="trThRo">TH → RO <svg class="i s"><use href="#i-ext"/></svg></button>
+    </div>
+    <div class="btnrow">
+      <a class="btn ghost" href="https://translate.google.com/?sl=ro&tl=th&op=translate" target="_blank" rel="noopener"><svg class="i s"><use href="#i-mic"/></svg> Vorbit</a>
+      <a class="btn ghost" href="https://translate.google.com/?sl=auto&tl=ro&op=images" target="_blank" rel="noopener"><svg class="i s"><use href="#i-camera"/></svg> Meniu / poză</a>
+    </div>
+    <div class="note-s">Se deschide Google Translate cu textul deja pus. În aplicația Google Translate de pe telefon, butonul <b>Conversație</b> traduce vorbit în ambele sensuri, iar <b>Cameră</b> traduce meniurile și indicatoarele, și fără internet dacă descărcați înainte limba thai.</div>
+  </div>
+
+  <div class="card">
+    <div class="tag">Ghid vocal · 200 de cuvinte</div>
+    <div class="vctl">
+      <div class="seg" id="vGender"><button data-g="m">Bărbat · ครับ</button><button data-g="f">Femeie · ค่ะ</button></div>
+      <div class="seg" id="vRate"><button data-r="0.85">Normal</button><button data-r="0.6">Rar</button></div>
+    </div>
+    <div class="sub" style="margin-top:8px" id="vInfo"></div>
+    <div class="search"><svg class="i s"><use href="#i-search"/></svg><input id="vSearch" placeholder="Caută: apă, toaletă, cât costă…" autocomplete="off"></div>
+    <div class="vcats" id="vCats"></div>
+    <div id="vList"></div>
   </div>
 </section>
 
@@ -239,15 +368,17 @@ footer.author a{color:var(--muted)}
 </main>
 
 <nav class="tabs"><div class="in">
-  <button data-v="home" class="on"><span>🏠</span>Acasă</button>
-  <button data-v="res"><span>🎫</span>Rezervări</button>
-  <button data-v="lists"><span>✅</span>Liste</button>
-  <button data-v="guides"><span>🗺️</span>Ghiduri</button>
+  <button data-v="home" class="on"><span class="ti"><svg class="i "><use href="#i-sala"/></svg></span>Acasă</button>
+  <button data-v="res"><span class="ti"><svg class="i "><use href="#i-ticket"/></svg></span>Rezervări</button>
+  <button data-v="lists"><span class="ti"><svg class="i "><use href="#i-leaf"/></svg></span>Liste</button>
+  <button data-v="guides"><span class="ti"><svg class="i "><use href="#i-chedi"/></svg></span>Ghiduri</button>
+  <button data-v="thai"><span class="ti"><svg class="i "><use href="#i-speak"/></svg></span>Thai</button>
 </div></nav>
 
-<div id="viewer"><div class="vbar"><button id="vclose">← Înapoi</button><b id="vtitle"></b></div><iframe id="vframe" title="Ghid"></iframe></div>
+<div id="viewer"><div class="vbar"><button id="vclose"><svg class="i s"><use href="#i-arrow"/></svg> Înapoi</button><b id="vtitle"></b></div><iframe id="vframe" title="Ghid"></iframe></div>
 <div class="toast" id="toast"></div>
 
+<script src="vorbe.js"></script>
 <script>
 /* ================== DATE FIXE (planul) ================== */
 const T = s => new Date(s).getTime();
@@ -263,45 +394,47 @@ const DEADLINES = [
   {at:"2026-12-22T10:00:00+02:00", t:"Ultimul moment de anulare gratuită: Airbnb Bangkok", s:"10:00 ora RO (15:00 Bangkok). După aceea nu se mai rambursează."},
   {at:"2027-01-18T00:00:00+07:00", t:"Completăm TDAC (cardul digital de sosire)", s:"Se poate între 18 și 21 ian., câte unul pentru fiecare, gratuit, pe tdac.immigration.go.th", allDay:true},
   {at:"2027-01-19T10:00:00+02:00", t:"Decizia pentru Phuket: anulare gratuită până acum", s:"10:00 ora RO (15:00 Phuket). Păstrăm casa sau o anulăm din Airbnb → Trips."},
-  {at:"2027-01-20T13:15:00+01:00", t:"✈️ Plecăm: Belgrad 13:15 (T2) → Dubai → Bangkok", s:"flydubai 9FQB6I. Prietenii din Novi Sad ne duc la aeroport."},
-  {at:"2027-01-21T10:05:00+07:00", t:"🛬 Aterizăm la Bangkok DMK, 10:05", s:"Check-in la apartament de la 15:00. Imigrare, SIM, Grab."},
-  {at:"2027-02-06T00:00:00+07:00", t:"🧧 Anul Nou Chinezesc", s:"Chinatown (Yaowarat), cu MRT până la Wat Mangkon", allDay:true},
-  {at:"2027-02-10T00:00:00+07:00", t:"🛂 Prelungirea vizei (10–15 feb.)", s:"TM.7, poză 4×6, 1.900 THB, TM.30 de la gazdă. Imediat după: mutăm zborul.", allDay:true},
-  {at:"2027-02-17T11:10:00+07:00", t:"⚠️ Ultimul moment pentru mutarea zborului de întoarcere", s:"Value nu se mai poate schimba cu mai puțin de 24h înainte (06:10 ora RO)."},
+  {at:"2027-01-20T13:15:00+01:00", t:"Plecăm: Belgrad 13:15 (T2) → Dubai → Bangkok", s:"flydubai 9FQB6I. Prietenii din Novi Sad ne duc la aeroport."},
+  {at:"2027-01-21T10:05:00+07:00", t:"Aterizăm la Bangkok DMK, 10:05", s:"Check-in la apartament de la 15:00. Imigrare, SIM, Grab."},
+  {at:"2027-02-06T00:00:00+07:00", t:"Anul Nou Chinezesc", s:"Chinatown (Yaowarat), cu MRT până la Wat Mangkon", allDay:true},
+  {at:"2027-02-10T00:00:00+07:00", t:"Prelungirea vizei (10–15 feb.)", s:"TM.7, poză 4×6, 1.900 THB, TM.30 de la gazdă. Imediat după: mutăm zborul.", allDay:true},
+  {at:"2027-02-17T11:10:00+07:00", t:"Ultimul moment pentru mutarea zborului de întoarcere", s:"Value nu se mai poate schimba cu mai puțin de 24h înainte (06:10 ora RO)."},
   {at:"2027-02-18T11:10:00+07:00", t:"Mutare în Phuket (sau zborul spre casă, dacă nu prelungim)", s:"Check-out Bangkok la 12:00. Zbor intern spre Phuket, de cumpărat."},
   {at:"2027-02-19T23:59:00+07:00", t:"Se termină cele 30 de zile fără viză", s:"Până atunci trebuie să avem prelungirea în pașaport."},
-  {at:"2027-03-18T12:00:00+07:00", t:"🏡 Check-out Phuket, drumul spre casă", s:"Zbor intern spre Bangkok DMK și o noapte lângă aeroport. A doua zi flydubai la 11:10 (după mutare)."},
+  {at:"2027-03-18T12:00:00+07:00", t:"Check-out Phuket, drumul spre casă", s:"Zbor intern spre Bangkok DMK și o noapte lângă aeroport. A doua zi flydubai la 11:10 (după mutare)."},
 ];
 
 const RES = [
-  {id:"fly", icon:"✈️", title:"Zbor flydubai Belgrad ↔ Bangkok", def:"ok",
+  {id:"fly", icon:"i-plane", title:"Zbor flydubai Belgrad ↔ Bangkok", def:"ok",
    lines:["<b>Rezervare 9FQB6I</b> · 1.482,70 € plătit · Value (7 kg + 20 kg)",
           "<b>Dus:</b> Mi 20 ian., Belgrad 13:15 (T2) → Dubai → Bangkok DMK 10:05 (Jo 21 ian.)",
           "<b>Întors:</b> Jo 18 feb., Bangkok DMK 11:10 → Dubai → Belgrad 21:25 (T2)",
           "Pasageri: Horatiu Hot, Cristina Hot"],
    warn:"Mutarea întoarcerii: AED 150 (~35 €)/pers. + diferența de preț, cel târziu pe 17 feb. la 11:10 ora Bangkokului.",
    links:[["flydubai → Manage booking","https://www.flydubai.com/en/"]]},
-  {id:"bkk", icon:"🏙️", title:"Apartament Bangkok (Punnawithi)", def:"req",
+  {id:"bkk", icon:"i-prang", title:"Apartament Bangkok (Punnawithi)", def:"req",
    lines:["<b>Cod HMDCBQ4TZJ</b> · 560,11 € · gazdă Wipada („Mill”)",
           "21 ian. (check-in 15:00) → 18 feb. (check-out 12:00), 28 de nopți",
-          "4 min de BTS Punnawithi, lângă True Digital Park"],
+          "<b>Adresa:</b> Regent Orchid Condominium, 299/9 Sukhumvit 101, Phra Khanong, Bangkok 10260",
+          "~4 min de BTS Punnawithi, ~8 min de True Digital Park"],
    warn:"Anulare gratuită până pe 22 dec., 10:00 ora RO.",
-   links:[["Rezervarea în Airbnb","https://www.airbnb.com/trips/v1/1826997995986131250"],["Anunțul","https://www.airbnb.com/rooms/7963242"]]},
-  {id:"hkt", icon:"🏝️", title:"Casă Phuket (Bang Tao)", def:"req",
+   links:[["Rezervarea în Airbnb","https://www.airbnb.com/trips/v1/1826997995986131250"],["Anunțul","https://www.airbnb.com/rooms/7963242"],["Google Maps","https://maps.app.goo.gl/uZsE18Z25CQVgjSj6"]]},
+  {id:"hkt", icon:"i-island", title:"Casă Phuket (Bang Tao)", def:"req",
    lines:["„Bangtao one-room house” · 998,78 € · gazdă Maria",
           "18 feb. → 18 mar. 2027, 28 de nopți",
+          "<b>Adresa:</b> Marbella House, 2/11 Moo 5, Soi Bang Thao 1, Choeng Thale, Thalang, Phuket 83110",
           "Garanție 500–5.000 THB la sosire, se returnează la plecare"],
    warn:"Anulare gratuită până pe 19 ian., 10:00 ora RO.",
-   links:[["Rezervarea în Airbnb","https://www.airbnb.com/trips/v1/1827041355766258865"],["Anunțul","https://www.airbnb.com/rooms/36436309"]]},
-  {id:"dom1", icon:"🛫", title:"Zbor intern Bangkok → Phuket, 18 feb.", def:"todo",
+   links:[["Rezervarea în Airbnb","https://www.airbnb.com/trips/v1/1827041355766258865"],["Anunțul","https://www.airbnb.com/rooms/36436309"],["Google Maps","https://maps.app.goo.gl/JhGnUmVWE1x7o7W17"]]},
+  {id:"dom1", icon:"i-plane", title:"Zbor intern Bangkok → Phuket, 18 feb.", def:"todo",
    lines:["De cumpărat după decizia din 19 ian.","~33–35 €/pers. fără bagaj (Thai AirAsia, Vietjet, Lion)"],
    links:[["Caută pe Momondo","https://www.momondo.ro/flight-search/DMK-HKT/2027-02-18/2adults?sort=price_a"]]},
-  {id:"dom2", icon:"🛬", title:"Zbor intern Phuket → Bangkok DMK, ~18 mar.", def:"todo",
+  {id:"dom2", icon:"i-plane", title:"Zbor intern Phuket → Bangkok DMK, ~18 mar.", def:"todo",
    lines:["Cu o zi înainte de flydubai (pleacă din DMK la 11:10), plus o noapte la hotel lângă DMK","Propunere: intern pe 18 mar. după-amiaza, flydubai mutat pe 19 mar.","Trebuie să ajungă la DMK, nu la BKK"],
    links:[["Caută pe Momondo","https://www.momondo.ro/flight-search/HKT-DMK/2027-03-18/2adults?sort=price_a"]]},
-  {id:"ins", icon:"🩺", title:"Asigurare medicală de călătorie", def:"todo",
+  {id:"ins", icon:"i-health", title:"Asigurare medicală de călătorie", def:"todo",
    lines:["Pentru amândoi, ~2 luni (20 ian. – 19 mar.)","Cu repatriere și acoperire pentru anularea călătoriei, dacă se poate"], links:[]},
-  {id:"cw", icon:"💻", title:"Coworking Bangkok", def:"todo",
+  {id:"cw", icon:"i-laptop", title:"Coworking Bangkok", def:"todo",
    lines:["Prima săptămână: abonament pe zi la True Digital Park și The Hive Prakanong, apoi alegem","TDPK ~6.000 THB/lună/pers. · The Hive ~4.500 THB"],
    links:[["Meetup Bangkok Digital Nomads","https://www.meetup.com/bangkok-digital-nomads/"]]},
 ];
@@ -309,7 +442,7 @@ const STATUS = {todo:"De făcut", req:"Cerut", ok:"Confirmat", cancel:"Anulat"};
 const NEXT = {todo:"req", req:"ok", ok:"cancel", cancel:"todo"};
 
 const LISTS = [
-  {id:"acte", n:"🧾 Acte & înainte", items:[
+  {id:"acte", n:"Acte & înainte", ic:"i-passport", items:[
     "Pașapoarte valabile 6 luni de la sosire, cu pagini libere",
     "Asigurare medicală de călătorie pentru 2 luni",
     "Cerem gazdelor Airbnb înregistrarea TM.30",
@@ -320,12 +453,12 @@ const LISTS = [
     "Revolut/Wise încărcat + ceva numerar în euro",
     "eSIM sau plan de SIM la aeroport",
     "Ora și locul de întâlnire cu prietenii din Novi Sad"]},
-  {id:"bagaj", n:"🎒 Bagaj", items:[
+  {id:"bagaj", n:"Bagaj", ic:"i-bag", items:[
     "Adaptor de priză + prelungitor","Laptopuri, încărcătoare, căști","Haine subțiri","Haină lungă pentru temple (umeri și genunchi acoperiți)",
     "Încălțăminte comodă de mers + sandale","Încălțăminte de apă","Cremă cu SPF mare","Trusa de medicamente","Măști FFP2 (aerul din Bangkok)","Prosop de plajă ușor"]},
-  {id:"apps", n:"📱 Aplicații", items:[
+  {id:"apps", n:"Aplicații", ic:"i-laptop", items:[
     "Grab","Bolt","Google Maps: hărți offline Bangkok + Phuket","Google Translate: thailandeza offline","LINE","IQAir (calitatea aerului)","Meetup + Luma","Airbnb","Aplicația flydubai"]},
-  {id:"acolo", n:"🇹🇭 Acolo", items:[
+  {id:"acolo", n:"Acolo", ic:"i-chedi", items:[
     "SIM local cumpărat (AIS / True / dtac)","Card Rabbit pentru BTS","Am trecut pe la True Digital Park","Am încercat The Hive Prakanong",
     "Prima seară CO Working Monday","Vizită la imigrare pentru prelungire","Am mutat zborul de întoarcere","Zbor intern spre Phuket cumpărat"]},
 ];
@@ -379,6 +512,7 @@ setInterval(() => { if (!document.hidden) pull(); }, 20000);
 
 /* ================== UI ================== */
 const $ = s => document.querySelector(s);
+const svgI = (id, c = "") => id ? `<svg class="i ${c}"><use href="#${id}"/></svg>` : "";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("on"); clearTimeout(toast._t); toast._t=setTimeout(()=>el.classList.remove("on"),1800); }
 const fmtD = (ms, tz) => new Date(ms).toLocaleDateString("ro-RO",{day:"numeric",month:"short",timeZone:tz||"Europe/Bucharest"});
@@ -388,7 +522,7 @@ const stamp = () => ({by: me || "?", at: new Date().toISOString()});
 const AV = {"Horațiu":"img/horatiu.jpg","Cristina":"img/cristina.jpg"};
 const av = n => AV[n] ? `<img class="av sm" src="${AV[n]}" alt="">` : "";
 function renderMe(){ document.querySelectorAll("#me button").forEach(b => b.classList.toggle("on", b.dataset.n === me)); }
-document.querySelectorAll("#me button").forEach(b => b.onclick = () => { me = b.dataset.n; LS.set("thq-me", me); renderMe(); toast("Salut, " + me + "!"); });
+document.querySelectorAll("#me button").forEach(b => b.onclick = () => { me = b.dataset.n; LS.set("thq-me", me); renderMe(); renderVorbe(); toast("Salut, " + me + "!"); });
 
 document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("nav.tabs button").forEach(x => x.classList.toggle("on", x === b));
@@ -408,7 +542,7 @@ function renderHome(){
     sub.textContent = "Miercuri, 20 ianuarie, Belgrad 13:15 → Bangkok";
   } else if (now < TRIP.end) {
     const d = Math.floor((now - TRIP.depart) / day) + 1, tot = Math.round((TRIP.end - TRIP.depart) / day);
-    const where = now < TRIP.arrive ? "În drum spre Bangkok ✈️" : now < TRIP.phuket ? "Suntem în Bangkok 🏙️" : "Suntem în Phuket 🏝️";
+    const where = now < TRIP.arrive ? "În drum spre Bangkok" : now < TRIP.phuket ? "Suntem în Bangkok" : "Suntem în Phuket";
     tag.textContent = where; big.textContent = "Ziua " + d; sub.textContent = "din ~" + tot + " · Phuket de pe 18 feb.";
   } else { tag.textContent = "Am ajuns acasă"; big.textContent = "🏡"; sub.textContent = "Ce călătorie!"; }
   // viza
@@ -444,9 +578,9 @@ function renderRes(){
   $("#resList").innerHTML = RES.map(r => {
     const s = get(["res", r.id, "status"], null), st = s ? s.v : r.def;
     const note = get(["res", r.id, "note"], null);
-    return `<div class="card res"><div class="head"><div><div class="tag">${r.icon} ${STATUS[st]}</div><h3>${esc(r.title)}</h3></div><button class="st ${st}" data-id="${r.id}" data-st="${st}">${STATUS[st]}</button></div>
+    return `<div class="card res"><div class="head"><div><div class="tag">${svgI(r.icon,"s")} ${STATUS[st]}</div><h3>${esc(r.title)}</h3></div><button class="st ${st}" data-id="${r.id}" data-st="${st}">${STATUS[st]}</button></div>
       <ul>${r.lines.map(l => `<li>${l}</li>`).join("")}</ul>
-      ${r.warn ? `<div class="warn">⚠️ ${r.warn}</div>` : ""}
+      ${r.warn ? `<div class="warn">${r.warn}</div>` : ""}
       ${r.links.length ? `<div class="links">${r.links.map(([t,u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("")}</div>` : ""}
       <textarea class="note" data-id="${r.id}" placeholder="Notițe (ex. „Wipada a confirmat TM.30”)…">${esc(note ? note.v : "")}</textarea>
       ${s || note ? `<div class="by">${av((note && (!s || note.at > s.at) ? note : s).by)}Ultima modificare: ${esc((note && (!s || note.at > s.at) ? note : s).by)}, ${ago((note && (!s || note.at > s.at) ? note : s).at)}</div>` : ""}</div>`;
@@ -465,7 +599,7 @@ function listItems(L){
   return [...fixed, ...custom].filter(x => !hidden[x.id]);
 }
 function renderLists(){
-  $("#lchips").innerHTML = LISTS.map(L => { const it = listItems(L), done = it.filter(x => get(["checks", L.id, x.id], null)).length; return `<button data-l="${L.id}" class="${L.id === curList ? "on" : ""}">${L.n} <span style="opacity:.7">${done}/${it.length}</span></button>`; }).join("");
+  $("#lchips").innerHTML = LISTS.map(L => { const it = listItems(L), done = it.filter(x => get(["checks", L.id, x.id], null)).length; return `<button data-l="${L.id}" class="${L.id === curList ? "on" : ""}">${svgI(L.ic,"s")}${L.n} <span style="opacity:.7">${done}/${it.length}</span></button>`; }).join("");
   document.querySelectorAll("#lchips button").forEach(b => b.onclick = () => { curList = b.dataset.l; renderLists(); });
   const L = LISTS.find(x => x.id === curList), it = listItems(L);
   const done = it.filter(x => get(["checks", L.id, x.id], null)).length;
@@ -494,19 +628,19 @@ function renderGuides(){ const now = Date.now(); $("#g-bkk").classList.toggle("n
 
 /* ---- Vremea (Open-Meteo, fără cheie) ---- */
 const WX_PLACES = [
-  {id:"bkk", name:"🏙️ Bangkok", lat:13.7135, lon:100.6006},   // Phra Khanong
-  {id:"hkt", name:"🏝️ Phuket", lat:7.9985, lon:98.2965},      // Bang Tao
+  {id:"bkk", name:"Bangkok", ic:"i-prang", lat:13.6908, lon:100.6111},   // Regent Orchid, Sukhumvit 101
+  {id:"hkt", name:"Phuket", ic:"i-island", lat:7.9843, lon:98.3017},      // Marbella House, Bang Tao
 ];
-const WMO = c => c===0?["☀️","senin"]:c<=2?["🌤️","parțial noros"]:c===3?["☁️","înnorat"]:c<=48?["🌫️","ceață"]:c<=57?["🌦️","burniță"]:c<=67?["🌧️","ploaie"]:c<=77?["🌨️","ninsoare"]:c<=82?["🌦️","averse"]:["⛈️","furtună"];
+const WMO = c => c===0?["w-sun","senin"]:c<=2?["w-suncloud","parțial noros"]:c===3?["w-cloud","înnorat"]:c<=48?["w-fog","ceață"]:c<=57?["w-rain","burniță"]:c<=67?["w-rain","ploaie"]:c<=77?["w-cloud","ninsoare"]:c<=82?["w-rain","averse"]:["w-storm","furtună"];
 const ZI = ["dum","lun","mar","mie","joi","vin","sâm"];
 function drawWx(d){
   if (!d) return;
   $("#wx").innerHTML = WX_PLACES.map(p => { const w = d[p.id]; if (!w) return "";
     const [ic, tx] = WMO(w.current.weather_code);
     const days = w.daily.time.slice(1,4).map((t,i) => { const [di] = WMO(w.daily.weather_code[i+1]);
-      return `<div>${ZI[new Date(t+"T12:00").getDay()]}<b>${di}</b>${Math.round(w.daily.temperature_2m_max[i+1])}°</div>`; }).join("");
-    return `<div class="wxc"><div class="sub">${p.name}</div><div class="now"><span class="ico">${ic}</span><b>${Math.round(w.current.temperature_2m)}°</b></div>
-      <div class="sub">${tx} · ${Math.round(w.daily.temperature_2m_min[0])}°–${Math.round(w.daily.temperature_2m_max[0])}° · ☔ ${w.daily.precipitation_probability_max[0] ?? 0}%</div>
+      return `<div>${ZI[new Date(t+"T12:00").getDay()]}${svgI(di)}${Math.round(w.daily.temperature_2m_max[i+1])}°</div>`; }).join("");
+    return `<div class="wxc"><div class="sub" style="display:flex;align-items:center;gap:5px">${svgI(p.ic,"s")}${p.name}</div><div class="now"><span class="ico">${svgI(ic)}</span><b>${Math.round(w.current.temperature_2m)}°</b></div>
+      <div class="sub">${tx} · ${Math.round(w.daily.temperature_2m_min[0])}°–${Math.round(w.daily.temperature_2m_max[0])}° · ploaie ${w.daily.precipitation_probability_max[0] ?? 0}%</div>
       <div class="sub">simțită ${Math.round(w.current.apparent_temperature)}° · umiditate ${w.current.relative_humidity_2m}%</div>
       <div class="days">${days}</div></div>`; }).join("");
   $("#wxUpd").textContent = "Actualizat " + new Date(d.at).toLocaleString("ro-RO",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}) + " (ora RO) · Open-Meteo";
@@ -555,10 +689,75 @@ loadWx(); loadFx();
 setInterval(() => { if (!document.hidden) loadWx(); }, 30*60e3);
 document.addEventListener("visibilitychange", () => { if (!document.hidden) { loadWx(); loadFx(); } });
 
+/* ---- Thai: traducător + ghid vocal ---- */
+const trOpen = (sl, tl) => { const t = $("#trText").value.trim(); window.open(`https://translate.google.com/?sl=${sl}&tl=${tl}&op=translate${t ? "&text=" + encodeURIComponent(t) : ""}`, "_blank", "noopener"); };
+$("#trRoTh").onclick = () => trOpen("ro", "th");
+$("#trThRo").onclick = () => trOpen("th", "ro");
+
+const VG = { m:{I:["ผม","phǒm"], P:["ครับ","khráp"], Q:["ครับ","khráp"]}, f:{I:["ฉัน","chǎn"], P:["ค่ะ","khâ"], Q:["คะ","khá"]} };
+let vGender = LS.get("thq-vg", null), vRate = LS.get("thq-vr", 0.85), vCat = "toate", vPlaying = null;
+const vg = () => vGender || (me === "Cristina" ? "f" : "m");
+function vForm(e){
+  const g = vg();
+  if (typeof e[2] === "object") return {th:e[2][g][0], rm:e[2][g][1]};
+  const fill = (str, k) => str.replace(/\{I\}/g, VG[g].I[k]).replace(/\{P\}/g, VG[g].P[k]).replace(/\{Q\}/g, VG[g].Q[k]);
+  return {th: fill(e[2], 0).replace(/\s+(ครับ|ค่ะ|คะ)$/, "$1"), rm: fill(e[3], 1)};
+}
+let thVoices = [];
+function loadVoices(){ try { thVoices = speechSynthesis.getVoices().filter(v => /^th/i.test(v.lang)); } catch(e) { thVoices = []; } vInfo(); }
+const FEM = /kanya|narisa|premwadee|achara|female|woman|หญิง|thc|thd/i, MAL = /niwat|pattara|male\b|man\b|ชาย|tha\b|thb\b/i;
+function pickVoice(g){
+  if (!thVoices.length) return null;
+  const want = thVoices.find(v => (g === "f" ? FEM : MAL).test(v.name + " " + v.voiceURI));
+  return want || thVoices[0];
+}
+function vInfo(){
+  const el = $("#vInfo"); if (!el) return;
+  if (!("speechSynthesis" in window)) { el.textContent = "Telefonul nu are sinteză vocală în browser. Folosiți butonul de traducere."; return; }
+  if (!thVoices.length) { el.innerHTML = "Nu găsesc încă o voce thai pe telefon. Pe Android: Setări → Sistem → Limbi → Text în vorbire → Google → instalează <b>Thai</b>. Pe iPhone: Setări → Accesibilitate → Conținut vorbit → Voci → <b>Thai</b>."; return; }
+  const v = pickVoice(vg());
+  el.textContent = `Voce: ${v.name}${(vg() === "m" && !MAL.test(v.name + " " + v.voiceURI)) ? " (cu ton mai grav, ca voce de bărbat)" : ""} · Apasă pe difuzor ca s-o auzi.`;
+}
+function speak(text, btn){
+  if (!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  document.querySelectorAll(".ph .play.on").forEach(b => b.classList.remove("on"));
+  const u = new SpeechSynthesisUtterance(text); u.lang = "th-TH"; u.rate = vRate;
+  const g = vg(), v = pickVoice(g); if (v) u.voice = v;
+  if (g === "m" && !(v && MAL.test(v.name + " " + v.voiceURI))) u.pitch = 0.7; else u.pitch = 1;
+  if (btn) { btn.classList.add("on"); u.onend = u.onerror = () => btn.classList.remove("on"); }
+  speechSynthesis.speak(u);
+}
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+function renderVorbe(){
+  if (!window.VORBE) return;
+  $("#vGender").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.g === vg()));
+  $("#vRate").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.r === +vRate));
+  $("#vCats").innerHTML = [["toate","Toate"], ...VORBE_CATS].map(([k,n]) => `<button data-c="${k}" class="${k === vCat ? "on" : ""}">${n}</button>`).join("");
+  $("#vCats").querySelectorAll("button").forEach(b => b.onclick = () => { vCat = b.dataset.c; renderVorbe(); });
+  const q = norm($("#vSearch").value.trim());
+  let html = "", last = "";
+  VORBE.forEach((e, i) => {
+    if (vCat !== "toate" && e[0] !== vCat) return;
+    const f = vForm(e);
+    if (q && !norm(e[1] + " " + f.rm + " " + f.th).includes(q)) return;
+    if (vCat === "toate" && !q && e[0] !== last) { html += `<div class="vgrp">${VORBE_CATS.find(c => c[0] === e[0])[1]}</div>`; last = e[0]; }
+    html += `<div class="ph"><div class="tx"><div class="ro">${esc(e[1])}</div><div class="th" lang="th">${f.th}</div><div class="rm">${esc(f.rm)}</div></div><button class="play" data-i="${i}" aria-label="Ascultă">${svgI("i-speaker")}</button></div>`;
+  });
+  $("#vList").innerHTML = html || `<p class="sub">Nu am găsit. Încearcă traducătorul de mai sus.</p>`;
+  $("#vList").querySelectorAll(".play").forEach(b => b.onclick = () => speak(vForm(VORBE[+b.dataset.i]).th, b));
+  vInfo();
+}
+$("#vGender").querySelectorAll("button").forEach(b => b.onclick = () => { vGender = b.dataset.g; LS.set("thq-vg", vGender); renderVorbe(); });
+$("#vRate").querySelectorAll("button").forEach(b => b.onclick = () => { vRate = +b.dataset.r; LS.set("thq-vr", vRate); renderVorbe(); });
+$("#vSearch").addEventListener("input", () => renderVorbe());
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+renderVorbe();
+
 let resDirty = false;
 function editingNote(){ const a = document.activeElement; return a && a.matches && a.matches("textarea.note"); }
 document.addEventListener("focusout", e => { if (e.target.matches && e.target.matches("textarea.note") && resDirty) setTimeout(() => { if (!editingNote()) { resDirty = false; renderRes(); } }, 0); });
-function renderAll(){ renderHome(); if (editingNote()) resDirty = true; else renderRes(); renderLists(); renderGuides(); setOnline(online); }
+function renderAll(){ renderHome(); if (!vGender) renderVorbe(); if (editingNote()) resDirty = true; else renderRes(); renderLists(); renderGuides(); setOnline(online); }
 
 renderMe(); tick(); renderAll(); pull();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
