@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ce vizităm</title>
+<meta name="description" content="Programul de vizite pentru Bangkok și Phuket, pe weekenduri și seri, cu poze, hartă, video și trasee.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#fbf7f1;--ink:#1f2328;--mut:#5d636b;--card:#fff;--line:#ece4d8;--bkk:#d9542b;--hkt:#0f7c86;--soft:#f4ede3}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0 0 .35em}
+section{padding:30px 16px}.w{max-width:980px;margin:0 auto}
+a{color:inherit}p{margin:.3em 0;max-width:70ch}.mut{color:var(--mut);font-size:14px}
+html{scroll-padding-top:60px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:linear-gradient(120deg,#e8743b 0%,#c2410c 45%,#0f7c86 100%);color:#fff;padding:30px 16px 26px}
+.hero small{letter-spacing:.06em;font-size:12px;opacity:.85}
+.hero h1{font-size:clamp(32px,7vw,48px);margin-top:8px}
+.hero p{color:#fff3ea}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:12px 16px;background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:600}
+.pills a{flex:none;text-decoration:none;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px}
+.pills a:focus-visible,.pills a:hover{border-color:var(--ink)}
+</style>
+<header class="hero"><div class="w">
+  <small>HORAȚIU &amp; CRISTINA · BANGKOK + PHUKET · 21 IAN. – 18 MAR. 2027</small>
+  <h1>Ce vizităm</h1>
+  <p>Opt weekenduri și câteva seri după lucru. Fiecare loc are poză, video, drumul de acasă în Google Maps și linkul de rezervare. Totul e ales după cum vă place: puțină aglomerație, fără scuter, plimbări de cel mult 2 ore, cu pauze.</p>
+</div></header>
+<nav class="pills">
+  <a href="#harta">Harta</a><a href="#bkk">Bangkok</a><a href="#seri">Seri în Bangkok</a><a href="#hkt">Phuket</a><a href="#sarim">Ce sărim</a><a href="#buget">Buget</a>
+</nav>
+
+<style>
+#map{height:min(62vh,460px);border-radius:16px;border:1px solid var(--line);z-index:1}
+.tg{display:flex;gap:8px;margin:12px 0}
+.tg button{font:600 15px system-ui,sans-serif;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.tg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.pin{width:28px;height:28px;border-radius:50%;color:#fff;font:700 13px/28px system-ui,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.pin.home{background:#1f2328!important;font-size:12px}
+</style>
+<section id="harta"><div class="w">
+  <h2>Harta locurilor</h2>
+  <p class="mut">Cercul negru e casa. Pinii au numărul cardului de mai jos. Pozițiile sunt aproximative; adresa exactă o aveți la „Google Maps” pe fiecare card.</p>
+  <div class="tg"><button id="tb" aria-pressed="true">Bangkok</button><button id="tp" aria-pressed="false">Phuket</button></div>
+  <div id="map" role="region" aria-label="Harta locurilor de vizitat"></div>
+</div></section>
+
+<style>
+.wk{margin-top:26px}
+.wk h3{font-size:15px;color:var(--mut);font-weight:600;border-top:1px solid var(--line);padding-top:14px}
+.wk h3 b{color:var(--ink);font-size:20px;margin-right:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:16/9;background:var(--soft) center/cover no-repeat;position:relative}
+.ph span{position:absolute;left:10px;top:10px;width:30px;height:30px;border-radius:50%;color:#fff;font:700 14px/30px system-ui;text-align:center;border:2px solid #fff}
+.ph i{position:absolute;right:6px;bottom:4px;font-size:10px;color:#fff;font-style:normal;text-shadow:0 1px 2px #000}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h4{margin:0;font-size:18px}
+.meta{font-size:13px;font-weight:600}
+.tip{font-size:14px;color:var(--mut);background:var(--soft);border-radius:10px;padding:8px 10px}
+.lk{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.lk a{font-size:13px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:38px}
+.lk a:hover,.lk a:focus-visible{border-color:var(--ink)}
+#bkk .meta,#seri .meta{color:var(--bkk)}#hkt .meta{color:var(--hkt)}
+#bkk .ph span,#seri .ph span{background:var(--bkk)}#hkt .ph span{background:var(--hkt)}
+.city{font-size:clamp(26px,5vw,34px)}
+#bkk .city,#seri .city{color:var(--bkk)}#hkt .city{color:var(--hkt)}
+</style>
+<section id="bkk"><div class="w">
+  <h2 class="city">Bangkok · 21 ian. – 18 feb.</h2>
+  <p class="mut">Plecați de la BTS Punnawithi (linia verde). Templele din Rattanakosin sunt la 50–70 de minute cu BTS și barca, sau cu Grab. Notele și prețurile „de la” sunt de pe TripAdvisor, citite pe 11 decembrie 2026, în dolari, de persoană.</p>
+  <div id="bkkw"></div>
+</div></section>
+
+<section id="seri" style="background:var(--soft)"><div class="w">
+  <h2 class="city">Seri după lucru, în Bangkok</h2>
+  <p class="mut">Ieșiri de 2–4 ore, care pornesc după-amiaza sau seara.</p>
+  <div class="cards" id="seriw"></div>
+</div></section>
+
+<section id="hkt"><div class="w">
+  <h2 class="city">Phuket · 18 feb. – 18 mar.</h2>
+  <p class="mut">Plecați de la Bang Tao. Ieșirile cu barca au preluare de la cazare; restul le faceți cu Grab. Marea e calmă în sezonul acesta. Rezervați cu 1–2 săptămâni înainte.</p>
+  <div id="hktw"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.two li{margin-bottom:8px}
+.bl{display:grid;grid-template-columns:minmax(0,1fr) 80px;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.bl span:last-child{text-align:right;font-weight:700}
+.tot{font-size:28px;font-weight:800;margin-top:14px}
+.tot small{display:block;font-size:14px;font-weight:400;color:var(--mut)}
+footer{padding:24px 16px 40px;text-align:center;font-size:13px;color:var(--mut)}
+</style>
+<section id="sarim"><div class="w two">
+  <div><h2>Ce sărim</h2><ul>
+    <li><b>Bangla Road (Patong)</b>: neoane, mulțime, vânzători insistenți. Exact ce nu v-a plăcut în Bali.</li>
+    <li><b>MBK Center</b>: mall aglomerat, plin de imitații.</li>
+    <li><b>Phi Phi în tur obișnuit</b>: e cea mai aglomerată excursie. Dacă vreți neapărat, alegeți varianta Early Bird, care pleacă devreme.</li>
+    <li><b>Tururile cu jet-ski</b>: scumpe (de la $231) și zgomotoase.</li>
+  </ul></div>
+  <div><h2>Reguli simple</h2><ul>
+    <li>La temple: umeri și genunchi acoperiți, încălțările jos. La Grand Palace regula e cea mai strictă; bărbații au nevoie de pantaloni lungi.</li>
+    <li>Temple și piețe dimineața devreme, ca să scăpați de căldură și de mulțimi.</li>
+    <li>Aveți bani cash la voi: la Big Buddha, mâncarea și suvenirurile se plătesc doar cash.</li>
+  </ul></div>
+</div></section>
+
+<section id="buget" style="background:var(--soft)"><div class="w">
+  <h2>Cât costă ieșirile de bază</h2>
+  <p class="mut">Pentru doi, la prețurile „de la” de pe TripAdvisor. Intrările plătite la fața locului și Grab-ul nu sunt incluse.</p>
+  <div id="bud"></div>
+  <div class="tot" id="tot"></div>
+</div></section>
+<footer>Pozele vin de pe Wikipedia / Wikimedia Commons, sub licențele lor. Prețurile și notele sunt de pe TripAdvisor, 11 decembrie 2026; verificați-le înainte de rezervare.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const HOME={bkk:{n:'Acasă · BTS Punnawithi',ll:[13.6893,100.6089],o:'BTS Punnawithi, Bangkok',m:'transit'},hkt:{n:'Acasă · Bang Tao',ll:[7.995,98.293],o:'Bang Tao Beach, Phuket',m:'driving'}};
+// c: oraș · g: grup (weekend/seri) · w: wiki (variante) · q: Google Maps · y: YouTube · t: TripAdvisor
+const P=[
+ {c:'bkk',g:'23–24 ian.|Prima ieșire',n:'Wat Pho',m:'4,6★ · 51.498 recenzii · bilet de la $26',p:26,t:'Templul cu Buddha culcat, cel mai mare din Thailanda, de peste 45 m. Are și o școală celebră de masaj thailandez.',tip:'Mergeți dimineața devreme, apoi traversați râul cu feribotul spre Wat Arun.',w:['Wat_Pho'],ll:[13.7465,100.4927],q:'Wat Pho Bangkok',y:'Wat Pho Bangkok walking tour 4K',ta:'Wat Pho'},
+ {c:'bkk',g:'23–24 ian.|Prima ieșire',n:'Wat Arun',m:'4,4★ · 21.561 recenzii',p:0,t:'Templul Zorilor: un turn de 70 m acoperit cu porțelan colorat, chiar pe malul râului.',tip:'Dimineața e liniște. Mai târziu se umple de ședințe foto în costume, iar coridoarele sunt înguste.',w:['Wat_Arun'],ll:[13.7437,100.4888],q:'Wat Arun Bangkok',y:'Wat Arun temple Bangkok 4K',ta:'Wat Arun'},
+ {c:'bkk',g:'30–31 ian.|Piețe',n:'Chatuchak Weekend Market',m:'4,3★ · gratuit · doar sâmbătă și duminică',p:0,t:'Cea mai mare piață de weekend din lume: 15.000 de tarabe în 26 de secțiuni. Ajungeți direct cu BTS, fără schimbare de linie.',tip:'Fotografiați harta de la intrare. Faceți o pauză cu un masaj de tălpi.',w:['Chatuchak_Weekend_Market'],ll:[13.7999,100.5502],q:'Chatuchak Weekend Market',y:'Chatuchak Weekend Market walk 4K',ta:'Chatuchak Weekend Market'},
+ {c:'bkk',g:'30–31 ian.|Piețe',n:'Piața plutitoare și piața de pe calea ferată',m:'4,9★ · 3.650 recenzii · de la $24',p:24,t:'Excursie de o zi, duminică: bărcuțe încărcate cu fructe la Damnoen Saduak, apoi trenul care trece printre tarabe la Maeklong.',w:['Damnoen_Saduak_floating_market','Damnoen_Saduak_Floating_Market'],ll:[13.5196,99.9595],q:'Damnoen Saduak Floating Market',y:'Damnoen Saduak floating market Maeklong railway market',ta:'Floating Market and Train Market'},
+ {c:'bkk',g:'6–7 feb.|Anul Nou Chinezesc',n:'Chinatown (Yaowarat)',m:'sâmbătă 6 feb. · gratuit',p:0,t:'E deja în planul vostru: cu MRT până la Wat Mangkon. Seara, cu luminile aprinse, e cea mai frumoasă.',tip:'Va fi foarte aglomerat. Stați 2–3 ore, apoi ieșiți din zonă.',w:['Yaowarat_Road'],ll:[13.7409,100.5098],q:'Wat Mangkon Kamalawat Bangkok',y:'Chinese New Year Yaowarat Bangkok',ta:'Yaowarat'},
+ {c:'bkk',g:'6–7 feb.|Anul Nou Chinezesc',n:'Grand Palace',m:'4,2★ · tur ghidat 4,8★ de la $14',p:14,t:'Palatul regal din 1782, cu Templul lui Buddha de Smarald. Duminică dimineața, cu ghid, ca să înțelegeți ce vedeți.',tip:'Verificați programul cu o zi înainte: palatul se mai închide pentru ceremonii.',w:['Grand_Palace'],ll:[13.7500,100.4913],q:'Grand Palace Bangkok',y:'Grand Palace Bangkok Emerald Buddha 4K',ta:'Grand Palace Bangkok'},
+ {c:'bkk',g:'13–14 feb.|Excursie de o zi',n:'Ayutthaya',m:'4,8★ · 1.193 recenzii · grup mic de la $30',p:30,t:'Fosta capitală regală: temple în ruine printre copaci, inclusiv capul de Buddha prins în rădăcini.',tip:'Se merge mult pe jos, la căldură. Alegeți varianta cu barcă sau cu pauze lungi.',w:['Ayutthaya_Historical_Park'],ll:[14.3567,100.5677],q:'Ayutthaya Historical Park',y:'Ayutthaya Historical Park temples 4K',ta:'Ayutthaya UNESCO Temples Small Group'},
+ {c:'bkk',g:'seri',n:'Tur cu barca longtail pe canale',m:'4,8★ · 5.890 recenzii',p:0,t:'Bangkokul vechi și Wat Arun văzute de pe canale, la apus.',w:['Khlong_Bangkok_Yai','Chao_Phraya_River'],ll:[13.7400,100.4800],q:'Tha Tien Pier Bangkok',y:'Bangkok longtail boat canal tour',ta:'Bangkok Longtail Boat Canal Tour'},
+ {c:'bkk',g:'seri',n:'Bangkok noaptea: tuk-tuk și mâncare',m:'4,9★ · 2.282 recenzii · de la $38',p:0,t:'Temple luminate, piața de flori și street food, cu ghid.',w:['Tuk-tuk'],ll:[13.7442,100.4970],q:'Pak Khlong Talat flower market',y:'Bangkok night tuk tuk food tour',ta:'Bangkok by Night Tuk-Tuk Tour'},
+ {c:'bkk',g:'seri',n:'Muay Thai la Rajadamnern',m:'4,9★ · în fiecare seară',p:0,t:'Primul stadion de Muay Thai din lume (1945), cu un spectacol de proiecții înaintea meciurilor.',w:['Rajadamnern_Stadium'],ll:[13.7570,100.5072],q:'Rajadamnern Stadium',y:'Rajadamnern Stadium Muay Thai night',ta:'Rajadamnern Muay Thai Stadium'},
+ {c:'bkk',g:'seri',n:'Jim Thompson House',m:'4,3★ · ~250 THB',p:0,t:'Case tradiționale de lemn, cu artă asiatică și o grădină foarte frumoasă.',w:['Jim_Thompson_House'],ll:[13.7493,100.5282],q:'Jim Thompson House',y:'Jim Thompson House Bangkok',ta:'Jim Thompson House'},
+ {c:'bkk',g:'seri',n:'Parcul Lumpini',m:'4,3★ · gratuit',p:0,t:'Cel mai mare parc din oraș, cu varani care se plimbă liniștiți pe lângă voi.',w:['Lumphini_Park'],ll:[13.7314,100.5414],q:'Lumpini Park',y:'Lumpini Park Bangkok monitor lizards',ta:'Lumpini Park'},
+ {c:'hkt',g:'20–21 feb.|Acomodare',n:'Big Buddha și Wat Chalong',m:'4,4★ · 816 recenzii · tur de la $35',p:35,t:'Statuie de marmură albă de 45 m, cu vedere spre Marea Andaman, apoi cel mai important templu din Phuket. Turul vă ia și vă aduce de la cazare.',tip:'Luați bani cash. Hainele trebuie să acopere umerii și genunchii.',w:['Big_Buddha_(Phuket)','Wat_Chalong'],ll:[7.8277,98.3128],q:'Big Buddha Phuket',y:'Big Buddha Phuket 4K',ta:'Phuket City Tour Wat Chalong Big Buddha'},
+ {c:'hkt',g:'20–21 feb.|Acomodare',n:'Old Phuket Town',m:'gratuit · piața e duminică seara',p:0,t:'Case sino-portugheze colorate pe Thalang Road și piața de stradă de duminică seara.',w:['Phuket_(city)'],ll:[7.8851,98.3880],q:'Thalang Road Phuket Old Town',y:'Phuket Old Town walk 4K',ta:'Phuket Old Town'},
+ {c:'hkt',g:'27–28 feb.|Cea mai frumoasă ieșire',n:'Phang Nga Bay și James Bond Island',m:'4,9★ · 5.035 recenzii · de la $92',p:92,t:'Stânci de calcar ieșite din mare și peșteri marine prin care treceți cu canoea, cu un ghid care vâslește.',tip:'Vreți mai puțină lume? Varianta la apus (Twilight Sea Canoe, 5,0★) costă de la $117.',w:['Khao_Phing_Kan','Ao_Phang_Nga_National_Park'],ll:[8.2747,98.5011],q:'James Bond Island Phang Nga',y:'Phang Nga Bay sea canoe James Bond Island',ta:'Phang Nga Bay Canoeing James Bond Island'},
+ {c:'hkt',g:'6–7 mar.|Mare liniștită',n:'Catamaran spre Coral și Racha',m:'4,9★ · 149 recenzii · de la $88, cu prânz',p:88,t:'Insule la sud de Phuket, cu apă limpede și snorkeling. Mai calm decât Phi Phi. Plecarea e din portul Chalong.',w:['Ko_Racha_Yai','Racha_Islands'],ll:[7.6050,98.3653],q:'Chalong Pier Phuket',y:'Racha Yai island Phuket snorkeling',ta:'Aeolos Catamaran Coral Racha'},
+ {c:'hkt',g:'13–14 mar.|Ultimul weekend',n:'Phuket Elephant Nature Reserve',m:'5,0★ · rezervație etică · de la $37',p:37,t:'Elefanți salvați, pe care îi vedeți de aproape, fără călărie.',w:['Asian_elephant'],ll:[7.9930,98.4080],q:'Phuket Elephant Nature Reserve',y:'Phuket Elephant Nature Reserve',ta:'Phuket Elephant Nature Reserve'},
+ {c:'hkt',g:'13–14 mar.|Ultimul weekend',n:'Plaja Kata',m:'4,1★ · gratuit · șezlong ~100 THB',p:0,t:'Plajă calmă, cu apă puțin adâncă și un recif bun pentru snorkeling. Duminica, o zi liniștită.',w:['Kata_Beach','Karon,_Phuket'],ll:[7.8206,98.2980],q:'Kata Beach Phuket',y:'Kata Beach Phuket 4K',ta:'Kata Beach'}
+];
+P.forEach((p,i)=>p.i=i+1);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const U=encodeURIComponent;
+const card=p=>{const h=HOME[p.c];return `<article class="c" id="p${p.i}"><div class="ph" data-w="${p.w.join(',')}"><span>${p.i}</span><i></i></div><div class="cb"><h4>${esc(p.n)}</h4><div class="meta">${esc(p.m)}</div><p>${esc(p.t)}</p>${p.tip?`<p class="tip">${esc(p.tip)}</p>`:''}<div class="lk">
+<a href="https://www.google.com/maps/search/?api=1&query=${U(p.q)}" target="_blank" rel="noopener">Google Maps ↗</a>
+<a href="https://www.google.com/maps/dir/?api=1&origin=${U(h.o)}&destination=${U(p.q)}&travelmode=${h.m}" target="_blank" rel="noopener">Drumul de acasă ↗</a>
+<a href="https://www.youtube.com/results?search_query=${U(p.y)}" target="_blank" rel="noopener">Video ↗</a>
+<a href="https://www.tripadvisor.com/Search?q=${U(p.ta)}" target="_blank" rel="noopener">TripAdvisor ↗</a></div></div></article>`};
+const groups=(c,el)=>{const gs=[...new Set(P.filter(p=>p.c===c&&p.g!=='seri').map(p=>p.g))];document.getElementById(el).innerHTML=gs.map(g=>{const[d,s]=g.split('|');return `<div class="wk"><h3><b>${d}</b>${s}</h3><div class="cards">${P.filter(p=>p.g===g).map(card).join('')}</div></div>`}).join('')};
+groups('bkk','bkkw');groups('hkt','hktw');
+document.getElementById('seriw').innerHTML=P.filter(p=>p.g==='seri').map(card).join('');
+
+// poze din Wikipedia, încărcate când apare cardul
+const pic=async el=>{for(const t of el.dataset.w.split(',')){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+t);if(!r.ok)continue;const j=await r.json();const s=(j.originalimage&&j.originalimage.width<=1600?j.originalimage.source:null)||(j.thumbnail&&j.thumbnail.source.replace(/\/\d+px-/,'/800px-'));if(s){el.style.backgroundImage=`url("${s}")`;el.querySelector('i').textContent='Wikipedia';return}}catch(e){}}};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);pic(e.target)}}),{rootMargin:'300px'});
+document.querySelectorAll('.ph').forEach(el=>io.observe(el));
+
+// buget
+const paid=P.filter(p=>p.p);
+document.getElementById('bud').innerHTML=paid.map(p=>`<div class="bl"><span>${esc(p.n)}</span><span>$${p.p*2}</span></div>`).join('');
+document.getElementById('tot').innerHTML=`$${paid.reduce((s,p)=>s+p.p*2,0)} pentru doi<small>Mai adăugați ~$76 dacă luați turul de seară cu tuk-tuk și ~$70 pentru Muay Thai și intrări.</small>`;
+
+// harta
+if(window.L){
+ const map=L.map('map',{scrollWheelZoom:false});
+ L.tileLayer('https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',maxZoom:18}).addTo(map);
+ const layers={};
+ ['bkk','hkt'].forEach(c=>{const col=c==='bkk'?'#d9542b':'#0f7c86';const g=L.layerGroup();
+  const h=HOME[c];L.marker(h.ll,{icon:L.divIcon({className:'',html:'<div class="pin home">⌂</div>',iconSize:[28,28]})}).bindPopup(`<b>${h.n}</b>`).addTo(g);
+  P.filter(p=>p.c===c).forEach(p=>L.marker(p.ll,{icon:L.divIcon({className:'',html:`<div class="pin" style="background:${col}">${p.i}</div>`,iconSize:[28,28]})}).bindPopup(`<b>${p.i}. ${esc(p.n)}</b><br><a href="#p${p.i}">Vezi cardul</a>`).addTo(g));
+  layers[c]=g});
+ const show=c=>{Object.values(layers).forEach(l=>map.removeLayer(l));layers[c].addTo(map);const pts=[HOME[c].ll,...P.filter(p=>p.c===c&&!(c==='bkk'&&p.i===4)&&!(c==='bkk'&&p.i===7)).map(p=>p.ll)];map.fitBounds(pts,{padding:[30,30]});document.getElementById('tb').setAttribute('aria-pressed',c==='bkk');document.getElementById('tp').setAttribute('aria-pressed',c==='hkt')};
+ document.getElementById('tb').onclick=()=>show('bkk');document.getElementById('tp').onclick=()=>show('hkt');
+ show('bkk');
+}else{document.getElementById('map').innerHTML='<p style="padding:20px">Harta are nevoie de internet.</p>'}
+}
+</script>
+</body>
+</html>

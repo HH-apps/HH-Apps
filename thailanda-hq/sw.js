@@ -1,11 +1,11 @@
 // Thailanda HQ – funcționează și offline.
 // Paginile aplicației: întâi rețeaua, iar dacă nu e net, copia salvată.
 // /api/state nu se salvează aici: datele comune le ține aplicația în telefon.
-const CACHE = "thq-v4";
+const CACHE = "thq-v5";
 const SHELL = [
   "./", "index.html", "vorbe.js", "manifest.webmanifest",
   "icons/icon-192.png", "icons/icon-512.png", "img/horatiu.jpg", "img/cristina.jpg",
-  "ghid/bangkok.html", "ghid/phuket.html", "ghid/pregatire.html",
+  "ghid/bangkok.html", "ghid/phuket.html", "ghid/pregatire.html", "ghid/vizite.html",
 ];
 
 self.addEventListener("install", e => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", e => {
   if (url.origin === location.origin && url.pathname.includes("/api/")) return;
 
   // Leaflet și hărțile din ghiduri: salvate pe măsură ce le deschidem
-  const isExtra = url.origin !== location.origin && /unpkg\.com|basemap\.cartocdn\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.hostname);
+  const isExtra = url.origin !== location.origin && /unpkg\.com|cdnjs\.cloudflare\.com|upload\.wikimedia\.org|en\.wikipedia\.org|basemap\.cartocdn\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.hostname);
   if (url.origin !== location.origin && !isExtra) return;
 
   e.respondWith(
