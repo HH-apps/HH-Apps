@@ -6,4 +6,4 @@
 
 /*
   X-Robots-Tag: noindex, nofollow
-  Referrer-Policy: same-origin
+  Referrer-Policy: strict-origin-when-cross-origin
