@@ -440,7 +440,7 @@ let map=null,markers=[];
 try{
  map=L.map("map",{scrollWheelZoom:false}).setView([7.96,98.34],11);
  document.getElementById("map").style.background="#bfe3ec";
- L.tileLayer("https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(map);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; OpenStreetMap',maxZoom:19}).addTo(map);
  drawBase(map);
  L.circleMarker(HOME,{radius:13,color:"#fff",weight:3,fillColor:"#e4572e",fillOpacity:1}).addTo(map).bindPopup("<b>🏠 Casa noastră</b><br>Marbella House · 2/11 Moo 5, Soi Bang Thao 1, Choeng Thale<br><a href=\"https://maps.app.goo.gl/JhGnUmVWE1x7o7W17\" target=\"_blank\" rel=\"noopener\">Deschide în Google Maps</a>").openPopup();
  P.forEach((p,i)=>{const c=CATS[p.c];const m=L.circleMarker(p.ll,{radius:8,color:"#fff",weight:2,fillColor:c.c,fillOpacity:.95}).addTo(map);

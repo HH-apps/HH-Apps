@@ -172,7 +172,7 @@ document.getElementById('tot').innerHTML=`$${paid.reduce((s,p)=>s+p.p*2,0)} pent
 // harta
 if(window.L){
  const map=L.map('map',{scrollWheelZoom:false});
- L.tileLayer('https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{attribution:'© OpenStreetMap, © CARTO',maxZoom:18,referrerPolicy:'strict-origin-when-cross-origin'}).addTo(map);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap',maxZoom:18,referrerPolicy:'strict-origin-when-cross-origin'}).addTo(map);
  const layers={};
  ['bkk','hkt'].forEach(c=>{const col=c==='bkk'?'#d9542b':'#0f7c86';const g=L.layerGroup();
   const h=HOME[c];L.marker(h.ll,{icon:L.divIcon({className:'',html:'<div class="pin home">⌂</div>',iconSize:[28,28]})}).bindPopup(`<b>${h.n}</b>`).addTo(g);

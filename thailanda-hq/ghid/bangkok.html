@@ -455,7 +455,7 @@ P.forEach((p,i)=>{const c=CATS[p.c];const d=document.createElement("div");d.clas
 let map=null,markers=[];
 try{
  map=L.map("map",{scrollWheelZoom:false}).setView([13.735,100.555],12);
- L.tileLayer("https://{s}.basemap.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(map);
+ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{attribution:'&copy; OpenStreetMap',maxZoom:19}).addTo(map);
  drawBase(map);
  L.circleMarker(HOME,{radius:13,color:"#fff",weight:3,fillColor:"#e4572e",fillOpacity:1}).addTo(map).bindPopup("<b>🏠 Apartamentul nostru</b><br>Regent Orchid Condominium · 299/9 Sukhumvit 101, Phra Khanong · ~4 min de BTS Punnawithi<br><a href=\"https://maps.app.goo.gl/uZsE18Z25CQVgjSj6\" target=\"_blank\" rel=\"noopener\">Deschide în Google Maps</a>").openPopup();
  P.forEach((p,i)=>{const c=CATS[p.c];const m=L.circleMarker(p.ll,{radius:8,color:"#fff",weight:2,fillColor:c.c,fillOpacity:.95}).addTo(map);
