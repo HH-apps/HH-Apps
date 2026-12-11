@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ce vizităm</title>
 <meta name="description" content="Programul de vizite pentru Bangkok și Phuket, pe weekenduri și seri, cu poze, hartă, video și trasee.">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="media/leaflet/leaflet.css">
 <style>
 :root{--bg:#fbf7f1;--ink:#1f2328;--mut:#5d636b;--card:#fff;--line:#ece4d8;--bkk:#d9542b;--hkt:#0f7c86;--soft:#f4ede3}
 *{box-sizing:border-box;min-width:0}
@@ -122,7 +122,7 @@ footer{padding:24px 16px 40px;text-align:center;font-size:13px;color:var(--mut)}
 </div></section>
 <footer>Pozele vin de pe Wikipedia / Wikimedia Commons, sub licențele lor. Prețurile și notele sunt de pe TripAdvisor, 11 decembrie 2026; verificați-le înainte de rezervare.</footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="media/leaflet/leaflet.js"></script>
 <script>
 {
 const HOME={bkk:{n:'Acasă · BTS Punnawithi',ll:[13.6893,100.6089],o:'BTS Punnawithi, Bangkok',m:'transit'},hkt:{n:'Acasă · Bang Tao',ll:[7.995,98.293],o:'Bang Tao Beach, Phuket',m:'driving'}};
@@ -160,7 +160,7 @@ groups('bkk','bkkw');groups('hkt','hktw');
 document.getElementById('seriw').innerHTML=P.filter(p=>p.g==='seri').map(card).join('');
 
 // poze din Wikipedia, încărcate când apare cardul
-const pic=async el=>{for(const t of el.dataset.w.split(',')){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+t);if(!r.ok)continue;const j=await r.json();const s=(j.originalimage&&j.originalimage.width<=1600?j.originalimage.source:null)||(j.thumbnail&&j.thumbnail.source.replace(/\/\d+px-/,'/800px-'));if(s){el.style.backgroundImage=`url("${s}")`;el.querySelector('i').textContent='Wikipedia';return}}catch(e){}}};
+const pic=async el=>{const id=el.closest('.c').id.slice(1);const img=new Image();const okLocal=await new Promise(r=>{img.onload=()=>r(true);img.onerror=()=>r(false);img.src='media/vizite/p'+id+'.jpg'});if(okLocal){el.style.backgroundImage=`url("${img.src}")`;el.querySelector('i').textContent='Wikipedia';return}for(const t of el.dataset.w.split(',')){try{const r=await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+t);if(!r.ok)continue;const j=await r.json();const s=(j.originalimage&&j.originalimage.width<=1600?j.originalimage.source:null)||(j.thumbnail&&j.thumbnail.source.replace(/\/\d+px-/,'/800px-'));if(s){el.style.backgroundImage=`url("${s}")`;el.querySelector('i').textContent='Wikipedia';return}}catch(e){}}};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);pic(e.target)}}),{rootMargin:'300px'});
 document.querySelectorAll('.ph').forEach(el=>io.observe(el));
 
